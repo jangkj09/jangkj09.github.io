@@ -1,8 +1,15 @@
-import { glob, type Loader } from "astro/loaders"
+import { file, glob, type Loader } from "astro/loaders"
 import { z } from "astro/zod"
 import { defineCollection } from "astro:content"
+import YAML from "yaml"
 
 const NEWS_DATE_PREFIX = /^\d{4}-\d{2}-\d{2}/ // YYYY-MM-DD
+
+const parseIndexedYaml = (text: string) =>
+  (YAML.parse(text) as Record<string, unknown>[]).map((item, index) => ({
+    id: String(index),
+    ...item,
+  }))
 
 const newsLoader = (): Loader => {
   const inner = glob({ base: "./src/content/news", pattern: "**/*.md" })
@@ -36,4 +43,24 @@ const bio = defineCollection({
   loader: glob({ base: "./src/content", pattern: "bio.md" }),
 })
 
-export const collections = { news, bio }
+const teaching = defineCollection({
+  loader: file("src/content/teaching.yaml", { parser: parseIndexedYaml }),
+  schema: z.object({
+    course: z.string(),
+    code: z.string(),
+    role: z.string(),
+    institution: z.string(),
+    period: z.string(),
+    highlights: z.array(z.string()).optional(),
+  }),
+})
+
+const research = defineCollection({
+  loader: file("src/content/research.yaml", { parser: parseIndexedYaml }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+  }),
+})
+
+export const collections = { news, bio, teaching, research }

@@ -1,0 +1,45 @@
+- period: Jan 2024 - May 2024
+  course: Topics in Internet of Medical Things
+  code: CIS7000
+  role: Co-Instructor
+  institution: University of Pennsylvania
+  # highlights:
+  #   - Presented lecture "Large Language Models in Internet of Medical Things and Transformers"
+  #   - Advised and evaluated students in class assignments and final project
+
+- period: Aug 2023 - Dec 2023
+  course: Embedded Software for Life-Critical IoT/CPS Applications
+  code: CIS441/541
+  role: Co-Instructor
+  institution: University of Pennsylvania
+  # highlights:
+  #   - Presented lecture on pacemaker algorithm modeling and verification required for final class project
+  #   - Discussed and developed an updated version of class assignments and final project
+
+- period: Aug 2017 - Dec 2017
+  course: Digital Twins - Model-based Embedded Systems
+  code: ESE680
+  role: Teaching Assistant
+  institution: University of Pennsylvania
+  # highlights:
+  #   - Assisted with the planning of assignments in module related to cardiac modeling and pacemaker verification
+  #   - Conducted oral examinations and grading of all assignments
+  #   - Held office hours and recitation lectures regarding assignments and projects in course to assist students
+
+- period: Jan 2016 - May 2016
+  course: Principles of Embedded Computation
+  code: CIS540
+  role: Teaching Assistant
+  institution: University of Pennsylvania
+  # highlights:
+  #   - Assisted Prof. Rajeev Alur for the planning of assignments and projects in principles of embedded computation
+  #   - Managed course projects and graded assignments
+  #   - Held office hours and recitation lectures regarding assignments and projects in course to assist students
+
+- period: Sep 2008 - Dec 2008
+  course: Digital Electronics Systems Design
+  code: ENGN 1630
+  role: Undergraduate Teaching Assistant
+  institution: Brown University
+  # highlights:
+  #   - Assisted students with the implementation of electronic circuits in the laboratory part of the course
