@@ -15,7 +15,7 @@ jobs:
         with:
           version: 2026.6.0 # update with mise.lock
 
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm build
-      - run: pnpm lint
-      - run: pnpm fmt:check
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+      - run: bun lint
+      - run: bun fmt:check

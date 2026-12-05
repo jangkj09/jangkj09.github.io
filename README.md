@@ -13,6 +13,6 @@ Public files can be found in [`public/`](./public/).
 2. Install mise-en-place
 3. Start dev server at http://localhost:4321/
    ```
-   pnpm dev
+   bun dev
    ```
 4. Start coding with real time feedback
