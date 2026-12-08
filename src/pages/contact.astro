@@ -1,0 +1,32 @@
+---
+import Layout from "../layouts/Layout.astro"
+import { getConfig, fullName } from "../lib/config"
+
+const config = getConfig()
+const name = fullName(config)
+---
+
+<Layout title={`Contact | ${name}`} description={`How to contact ${name}.`}>
+  <section class="pb-8">
+    <h2 class="mb-4 pt-0 text-2xl/8 font-extrabold text-gray-900 dark:text-gray-300">contact</h2>
+    <p class="mb-2 text-base text-gray-700 dark:text-gray-300">
+      Email:{" "}
+      <a
+        href={"mailto:" + config.email}
+        class="font-bold text-emerald-700 underline hover:text-emerald-600 dark:text-emerald-300 dark:hover:text-emerald-200"
+      >
+        {config.email}
+      </a>
+    </p>
+    <p class="text-base text-gray-500">
+      <a
+        href={config.affiliation.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="underline hover:text-gray-700 dark:hover:text-gray-300"
+      >
+        {config.affiliation.name}
+      </a>
+    </p>
+  </section>
+</Layout>

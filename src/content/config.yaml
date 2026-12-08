@@ -22,6 +22,9 @@ nav_links:
   - href: /cv.pdf
     label: CV
     new_tab: true
+  - href: /contact
+    label: contact
+    new_tab: false
 
 affiliation:
   name: Department of Computer Engineering, Hongik University
