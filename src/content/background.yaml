@@ -1,0 +1,17 @@
+# Shown on the home page under the intro as a two-column "background" block.
+# Keep items short: topics only.
+- heading: Postdoctoral research
+  subheading: University of Pennsylvania
+  items:
+    - Uncertainty quantification and robustness for machine learning
+    - AI for ophthalmology and oculomics
+    - Multimodal AI for clinical conversations
+- heading: PhD research
+  subheading: Medical cyber-physical systems
+  items:
+    - Computer-aided clinical trials for implantable cardiac devices
+    - Model-based verification of medical device software
+    - Cardiac data analysis for arrhythmia treatment
+  also:
+    - Reinforcement learning for collision avoidance in urban air mobility
+    - Sensor-embedded interactive surfaces for personalized fitness
