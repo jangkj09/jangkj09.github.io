@@ -1,32 +1,65 @@
 ---
 import { getCollection } from "astro:content"
 
-const teachingItems = await getCollection("teaching")
+const teachingItems = (await getCollection("teaching")).map(({ data }) => data)
+
+// "Sep 2026 - Dec 2026" -> "Fall 2026"; "Sep 2025 - Jun 2026" -> "2025–26"
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+const shortPeriod = (period: string) => {
+  const m = /^(\w{3}) (\d{4})\s*[-–]\s*(\w{3}) (\d{4})$/.exec(period.trim())
+  if (!m) return period
+  const [, startMonth, startYear, endMonth, endYear] = m
+  const start = MONTHS.indexOf(startMonth)
+  const end = MONTHS.indexOf(endMonth)
+  if (start < 0 || end < 0) return period
+  if (startYear === endYear) {
+    if (start >= 7) return `Fall ${startYear}`
+    if (end <= 5) return `Spring ${startYear}`
+    return `${startMonth}–${endMonth} ${startYear}`
+  }
+  return `${startYear}–${endYear.slice(2)}`
+}
+
+const shortRole = (role: string) =>
+  role
+    .replace("Undergraduate Teaching Assistant", "Undergraduate TA")
+    .replace("Teaching Assistant", "TA")
+
+// Group consecutive items by institution, keeping file order.
+const groups: { institution: string; items: typeof teachingItems }[] = []
+for (const item of teachingItems) {
+  const last = groups.at(-1)
+  if (last && last.institution === item.institution) last.items.push(item)
+  else groups.push({ institution: item.institution, items: [item] })
+}
 ---
 
-<div class="flex flex-col gap-4">
+<div class="flex flex-col gap-5">
   {
-    teachingItems.map(({ data: item }) => (
-      <div class="flex flex-col gap-1 sm:flex-row sm:gap-4">
-        <span class="min-w-40 shrink-0 text-sm/6 font-semibold whitespace-nowrap text-gray-600 dark:text-gray-400">
-          {item.period}
-        </span>
-        <div class="flex flex-col gap-1">
-          <h3 class="text-lg/6 font-bold text-gray-900 dark:text-gray-300">
-            {item.course}{" "}
-            <span class="font-semibold text-gray-500 dark:text-gray-400">({item.code})</span>
-          </h3>
-          <div class="text-sm font-medium text-emerald-700 dark:text-emerald-300">
-            {item.role} · <span class="text-gray-600 dark:text-gray-400">{item.institution}</span>
-          </div>
-          {item.highlights && item.highlights.length > 0 && (
-            <ul class="mt-1 list-disc space-y-1 pl-5 text-base/6 text-gray-700 marker:text-gray-400 dark:text-gray-300 dark:marker:text-gray-500">
-              {item.highlights.map((highlight) => (
-                <li>{highlight}</li>
-              ))}
-            </ul>
-          )}
-        </div>
+    groups.map((group) => (
+      <div>
+        <h3 class="mb-1.5 text-sm font-bold tracking-wide text-emerald-700 uppercase dark:text-emerald-300">
+          {group.institution}
+        </h3>
+        <ul class="flex flex-col">
+          {group.items.map((item) => (
+            <li class="flex flex-col py-1 text-base/6 sm:flex-row sm:gap-4">
+              <span class="w-24 shrink-0 text-sm/6 font-semibold whitespace-nowrap text-gray-500 dark:text-gray-400">
+                {shortPeriod(item.period)}
+              </span>
+              <span class="text-gray-800 dark:text-gray-300">
+                {item.course}{" "}
+                <span class="text-sm text-gray-500 dark:text-gray-400">({item.code})</span>
+                {item.role !== "Instructor" && (
+                  <span class="text-sm text-gray-500 dark:text-gray-400">
+                    {" "}
+                    · {shortRole(item.role)}
+                  </span>
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     ))
   }
