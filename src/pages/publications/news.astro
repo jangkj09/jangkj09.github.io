@@ -1,0 +1,17 @@
+---
+import NewsList from "../../components/NewsList.astro"
+import PublicationsTabs from "../../components/PublicationsTabs.astro"
+import Layout from "../../layouts/Layout.astro"
+import { getConfig, fullName } from "../../lib/config"
+import { getNewsItems } from "../../lib/news"
+
+const name = fullName(getConfig())
+const newsItems = await getNewsItems()
+---
+
+<Layout title={`News | ${name}`} description={`News from ${name}.`}>
+  <PublicationsTabs active="news" />
+  <section class="pb-8">
+    <NewsList items={newsItems} />
+  </section>
+</Layout>

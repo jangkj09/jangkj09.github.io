@@ -13,6 +13,14 @@ const pages = {
     title: "Publications",
     description: `Publications by ${name}.`,
   },
+  "publications/news": {
+    title: "News",
+    description: `News from ${name}.`,
+  },
+  contact: {
+    title: "Contact",
+    description: `Contact ${name}.`,
+  },
   "404": {
     title: "404",
     description: "Page not found.",

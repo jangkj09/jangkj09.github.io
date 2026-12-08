@@ -4,35 +4,23 @@ import { faArrowRight } from "@fortawesome/free-solid-svg-icons"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import Hr from "../components/hr.astro"
 import PublicationCard from "../components/PublicationCard.astro"
+import NewsList from "../components/NewsList.astro"
 import Layout from "../layouts/Layout.astro"
 import { getConfig, fullName } from "../lib/config"
 import { getSelectedPapers } from "../lib/papers"
+import { HOME_NEWS_LIMIT, getNewsCount, getNewsItems } from "../lib/news"
 
 const config = getConfig()
 
 const { Content: Bio } = await render(await getEntry("bio", "bio")!)
-
-const newsEntries = (await getCollection("news")).sort(
-  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
-)
 
 const teachingItems = await getCollection("teaching")
 const researchItems = await getCollection("research")
 
 const selectedPapers = getSelectedPapers()
 
-const newsItems = await Promise.all(
-  newsEntries.map(async (entry) => {
-    const { Content } = await render(entry)
-    return { entry, Content }
-  }),
-)
-
-const dateFormatter = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  day: "2-digit",
-  year: "numeric",
-})
+const newsItems = await getNewsItems(HOME_NEWS_LIMIT)
+const newsCount = await getNewsCount()
 ---
 
 <Layout title={fullName(config)} description={config.description.trim()}>
@@ -69,21 +57,24 @@ const dateFormatter = new Intl.DateTimeFormat("en-US", {
   <Hr />
 
   <section class="pb-4">
-    <h2 class="mb-4 pt-0 text-2xl/8 font-extrabold text-gray-900 dark:text-gray-300">news</h2>
-    <div class="flex flex-col gap-3">
+    <div class="mb-4 flex items-baseline justify-start gap-2">
+      <h2 class="pt-0 text-2xl/8 font-extrabold text-gray-900 dark:text-gray-300">news</h2>
       {
-        newsItems.map(({ entry, Content }) => (
-          <div class="flex flex-col gap-1 text-base/6 sm:flex-row sm:gap-4">
-            <span class="min-w-30 text-sm font-semibold whitespace-nowrap text-gray-600 dark:text-gray-400">
-              {dateFormatter.format(entry.data.date)}
-            </span>
-            <div class="text-gray-700 dark:text-gray-300 [&_p]:my-0">
-              <Content />
-            </div>
-          </div>
-        ))
+        newsCount > HOME_NEWS_LIMIT && (
+          <a
+            href="/publications/news"
+            class="group inline-flex min-h-10 items-center rounded-sm text-sm font-medium text-emerald-700 transition-[color,transform] duration-150 ease-out hover:text-emerald-600 active:scale-[0.96] dark:text-emerald-300 dark:hover:text-emerald-200"
+          >
+            all news{" "}
+            <FontAwesomeIcon
+              icon={faArrowRight}
+              className="ml-1 inline-block size-[1em] transition-transform duration-150 ease-out group-hover:translate-x-1"
+            />
+          </a>
+        )
       }
     </div>
+    <NewsList items={newsItems} />
   </section>
 
   <Hr />

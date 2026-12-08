@@ -110,7 +110,10 @@ const ogImageURL = new URL(`/open-graph/${ogKey}.png`, Astro.url.origin).href
             <ul class="flex w-fit flex-wrap justify-center gap-7 text-xs/4 font-semibold">
               {
                 navLinks.map(({ href, label, new_tab }) => {
-                  const isActive = pathname === href || pathname === href + "/"
+                  const isActive =
+                    pathname === href ||
+                    pathname === href + "/" ||
+                    (href !== "/" && pathname.startsWith(href + "/"))
 
                   return (
                     <li>

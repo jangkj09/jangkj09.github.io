@@ -1,6 +1,7 @@
 ---
 import Hr from "../components/hr.astro"
 import PublicationCard from "../components/PublicationCard.astro"
+import PublicationsTabs from "../components/PublicationsTabs.astro"
 import Layout from "../layouts/Layout.astro"
 import { getConfig, fullName } from "../lib/config"
 import { getAllPapers } from "../lib/papers"
@@ -17,6 +18,7 @@ const years = [...papersByYear.keys()].sort((a, b) => b - a)
 ---
 
 <Layout title={`Publications | ${name}`} description={`Publications by ${name}.`}>
+  <PublicationsTabs active="papers" />
   <section class="pb-8">
     <div class="flex flex-col gap-6">
       {

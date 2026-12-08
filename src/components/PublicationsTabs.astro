@@ -1,0 +1,29 @@
+---
+interface Props {
+  active: "papers" | "news"
+}
+
+const { active } = Astro.props
+const tabs = [
+  { key: "papers", label: "papers", href: "/publications" },
+  { key: "news", label: "news", href: "/publications/news" },
+] as const
+---
+
+<nav aria-label="Publications sections" class="mb-6 border-b border-gray-200 dark:border-gray-700">
+  <ul class="flex gap-6 text-sm font-semibold">
+    {
+      tabs.map(({ key, label, href }) => (
+        <li>
+          <a
+            href={href}
+            aria-current={key === active ? "page" : undefined}
+            class={`-mb-px inline-block border-b-2 pb-2 transition-colors duration-150 ease-out ${key === active ? "border-emerald-600 text-gray-900 dark:border-emerald-400 dark:text-gray-100" : "border-transparent text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"}`}
+          >
+            {label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
