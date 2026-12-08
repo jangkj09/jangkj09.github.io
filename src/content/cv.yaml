@@ -70,6 +70,9 @@ patents:
     detail: Rahul Mangharam, Orkan Telhan, Kuk Jin Jang, Matthew Edward O'Kelly. US Patent US10642360B2, filed Dec 2015, granted May 2020
 
 talks:
+  - title: "The Long-Context Problem: What a Context Window Costs — RoPE Scaling and the KV Cache (tutorial)"
+    venue: Korea University, Department of Mathematics, AI-ML Lab (AIML@K Tutorial 2026)
+    date: Aug 25, 2026
   - title: Toward Uncertainty-Aware and Trustworthy Healthcare AI
     venue: Hongik University, Department of Mechanical & Design Engineering
     date: May 16, 2026
