@@ -9,15 +9,12 @@ self-aware intelligence, and adaptive and resource-efficient intelligence. Healt
 application, but the goal is a foundation for trustworthy autonomous intelligence across physical
 and digital environments.
 
-Before Hongik, I was a Postdoctoral Research Scientist at the University of Pennsylvania. There I
-worked on uncertainty quantification and robustness for machine learning in medicine and robotics,
-led AI for ophthalmology and oculomics projects with clinicians, and built multimodal and
-large-language-model tools for analyzing patient–clinician conversations.
+Before Hongik, I was a Postdoctoral Research Scientist at the University of Pennsylvania, working on
+uncertainty quantification, medical AI for ophthalmology, and multimodal AI for clinical
+conversations.
 
-During my PhD, I developed computer-aided clinical trials for implantable cardiac devices, using
-virtual heart models and synthetic patient cohorts to evaluate device software before and alongside
-human studies. I also worked on reinforcement learning for scalable collision avoidance in unmanned
-aircraft and on data-driven methods for mapping scar tissue in patients with atrial fibrillation.
+My PhD work covered computer-aided clinical trials for medical devices, reinforcement learning for
+drone collision avoidance, and cardiac data analysis.
 
 I welcome collaborations with researchers, clinicians, and industry partners, and I am recruiting
 motivated graduate and undergraduate students.
