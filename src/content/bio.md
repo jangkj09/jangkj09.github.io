@@ -23,5 +23,10 @@ My PhD work focused on **medical cyber-physical systems**:
 2. **Model-based verification** of medical device software
 3. **Cardiac data analysis** for arrhythmia treatment
 
+Other PhD topics:
+
+1. **Reinforcement learning** for collision avoidance in urban air mobility
+2. **Context-aware interactive systems**: a sensor-embedded activity surface for personalized fitness
+
 I welcome collaborations with researchers, clinicians, and industry partners, and I am recruiting
 motivated graduate and undergraduate students.
