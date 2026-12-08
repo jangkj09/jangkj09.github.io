@@ -13,5 +13,5 @@
 - title: AI for Ophthalmology and Oculomics
   summary: Visual field progression prediction with diffusion models and conformal risk control, retinal image assessment with PAC guarantees, compact domain-specific language models for ophthalmology, and oculomics for cardiovascular risk.
 
-- title: Earlier Work - Safe Cyber-Physical and Autonomous Systems
-  summary: Computer-aided clinical trials and formal verification for implantable cardiac devices, data-driven electroanatomic mapping for atrial fibrillation, robust ECG classification, and reinforcement learning for UAS collision avoidance and autonomous racing.
+- title: Urban Flood Precursor Detection
+  summary: Spatiotemporal graph neural networks over urban sensor networks that detect early signs of flooding and turn uncertainty into calibrated decisions about when to issue a warning.
