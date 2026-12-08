@@ -1,17 +1,17 @@
-- title: Uncertainty Quantification and Robustness for Machine Learning in Medicine and Robotics
-  summary: Memory-based architectures, imprecise Bayesian neural networks, and reinforcement learning for distribution shift recovery in clinical ECG and autonomous racing.
+- title: Active and Multimodal Intelligence
+  summary: Integrating speech, video, sensor and clinical data, estimating how reliable each modality is, and deciding which observation or piece of information is worth seeking next, in streaming settings with incomplete observations.
 
-- title: Artificial Intelligence for Ophthalmology and Oculomics
-  summary: Multimodal foundation models, generative diffusion for visual field prediction, and PAC-guaranteed retinal assessment for glaucoma and Graves' disease.
+- title: Trustworthy and Self-Aware Intelligence
+  summary: Uncertainty quantification, conformal risk control and statistical verification, so that AI systems recognize their own limits, check their reasoning against evidence, and know when to act, seek more information, or defer to a human.
 
-- title: Multi-modal and Large Language Models for Patient-Provider Interaction Analysis
-  summary: Interpretable vision-language and speech models for automated clinical interaction analysis, sentiment tracking, and modality bias evaluation.
+- title: Adaptive and Resource-Efficient Intelligence
+  summary: Small specialized models that run locally and escalate only when needed, recovery from distribution shift, and dynamic orchestration of agents and compute under real-world constraints.
 
-- title: Computer-Aided Clinical Trials for Implantable Cardiac Devices
-  summary: Virtual heart modeling and statistical verification frameworks using synthetic patient cohorts for in-silico evaluation of implantable cardiac devices.
+- title: Ambient Clinical Intelligence
+  summary: Assisting clinicians, not replacing them, in patient–physician conversations - tracking patient agendas and unresolved questions in streaming clinical dialogue, multimodal outpatient datasets, speaker-role identification, and privacy protection for clinical video.
 
-- title: Data-driven Methods for Electroanatomic Mapping in Cardiac Ablation Treatment of Atrial Fibrillation
-  summary: Gaussian process modeling of electroanatomic mapping data to identify low-voltage scar regions during catheter ablation.
+- title: AI for Ophthalmology and Oculomics
+  summary: Visual field progression prediction with diffusion models and conformal risk control, retinal image assessment with PAC guarantees, compact domain-specific language models for ophthalmology, and oculomics for cardiovascular risk.
 
-- title: Reinforcement Learning for Unmanned Aircraft System Collision Avoidance
-  summary: Decentralized, curriculum-based reinforcement learning policies for scalable collision avoidance in urban air mobility.
+- title: Earlier Work - Safe Cyber-Physical and Autonomous Systems
+  summary: Computer-aided clinical trials and formal verification for implantable cardiac devices, data-driven electroanatomic mapping for atrial fibrillation, robust ECG classification, and reinforcement learning for UAS collision avoidance and autonomous racing.
