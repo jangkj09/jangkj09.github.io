@@ -60,6 +60,8 @@ const ogImageURL = new URL(`/open-graph/${ogKey}.png`, Astro.url.origin).href
   <body
     class="mx-auto max-w-3xl bg-white px-5 text-lg/7 text-pretty text-gray-700 tabular-nums antialiased dark:bg-gray-900 dark:text-gray-300"
   >
+    <!-- Cloudflare email obfuscation breaks on Sevalla (decode script 404s); keep addresses readable. -->
+    <Fragment set:html="<!--email_off-->" />
     <div class="flex w-full flex-row items-start justify-between">
       <header class="flex w-full flex-col items-center gap-5 py-12 sm:flex-row sm:gap-10">
         <div class="flex w-full flex-col gap-5">
@@ -304,5 +306,6 @@ const ogImageURL = new URL(`/open-graph/${ogKey}.png`, Astro.url.origin).href
         document.addEventListener("astro:page-load", initNamePronunciation)
       })()
     </script>
+    <Fragment set:html="<!--/email_off-->" />
   </body>
 </html>
