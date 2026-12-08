@@ -14,7 +14,6 @@ const config = getConfig()
 
 const { Content: Bio } = await render(await getEntry("bio", "bio")!)
 
-const teachingItems = await getCollection("teaching")
 const researchItems = await getCollection("research")
 
 const selectedPapers = getSelectedPapers()
@@ -75,40 +74,6 @@ const newsCount = await getNewsCount()
       }
     </div>
     <NewsList items={newsItems} />
-  </section>
-
-  <Hr />
-
-  <section class="pb-4">
-    <h2 class="mb-4 pt-0 text-2xl/8 font-extrabold text-gray-900 dark:text-gray-300">teaching</h2>
-    <div class="flex flex-col gap-4">
-      {
-        teachingItems.map(({ data: item }) => (
-          <div class="flex flex-col gap-1 sm:flex-row sm:gap-4">
-            <span class="min-w-40 shrink-0 text-sm/6 font-semibold whitespace-nowrap text-gray-600 dark:text-gray-400">
-              {item.period}
-            </span>
-            <div class="flex flex-col gap-1">
-              <h3 class="text-lg/6 font-bold text-gray-900 dark:text-gray-300">
-                {item.course}{" "}
-                <span class="font-semibold text-gray-500 dark:text-gray-400">({item.code})</span>
-              </h3>
-              <div class="text-sm font-medium text-emerald-700 dark:text-emerald-300">
-                {item.role} ·{" "}
-                <span class="text-gray-600 dark:text-gray-400">{item.institution}</span>
-              </div>
-              {item.highlights && item.highlights.length > 0 && (
-                <ul class="mt-1 list-disc space-y-1 pl-5 text-base/6 text-gray-700 marker:text-gray-400 dark:text-gray-300 dark:marker:text-gray-500">
-                  {item.highlights.map((highlight) => (
-                    <li>{highlight}</li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </div>
-        ))
-      }
-    </div>
   </section>
 
   <Hr />

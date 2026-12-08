@@ -19,9 +19,12 @@ nav_links:
   - href: /publications
     label: publications
     new_tab: false
-  - href: /cv.pdf
+  - href: /teaching
+    label: teaching
+    new_tab: false
+  - href: /cv
     label: CV
-    new_tab: true
+    new_tab: false
   - href: /contact
     label: contact
     new_tab: false

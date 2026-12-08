@@ -17,6 +17,14 @@ const pages = {
     title: "News",
     description: `News from ${name}.`,
   },
+  teaching: {
+    title: "Teaching",
+    description: `Teaching by ${name}.`,
+  },
+  cv: {
+    title: "CV",
+    description: `Curriculum vitae of ${name}.`,
+  },
   contact: {
     title: "Contact",
     description: `Contact ${name}.`,

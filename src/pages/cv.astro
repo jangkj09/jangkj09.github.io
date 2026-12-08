@@ -1,0 +1,230 @@
+---
+import { faFilePdf } from "@fortawesome/free-solid-svg-icons"
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
+import TeachingList from "../components/TeachingList.astro"
+import Layout from "../layouts/Layout.astro"
+import { getConfig, fullName } from "../lib/config"
+import { getCv } from "../lib/cv"
+import { getAllPapers } from "../lib/papers"
+
+const config = getConfig()
+const name = fullName(config)
+const cv = getCv()
+const papers = getAllPapers()
+
+const SELF_RE = /^(?:Jang, Kuk(?: Jin|-Jin)?|Kuk(?:-Jin| Jin)? Jang)$/
+const escapeHtml = (text: string) =>
+  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+const formatAuthor = (full: string) => {
+  const [last, first] = full.split(",").map((part) => part.trim())
+  return first ? `${first} ${last}` : full
+}
+const citationHtml = (paper: (typeof papers)[number]) => {
+  const authors = paper.authors
+    .map(({ full }) => {
+      const display = escapeHtml(formatAuthor(full))
+      return SELF_RE.test(full)
+        ? `<strong class="text-gray-900 dark:text-gray-200">${display}</strong>`
+        : display
+    })
+    .join(", ")
+  const title = escapeHtml(paper.title)
+  const titleEnd = /[.?!]$/.test(paper.title) ? "" : "."
+  const venue = paper.venue ? `<em>${escapeHtml(paper.venue)}</em>, ` : ""
+  return `${authors}. “${title}${titleEnd}” ${venue}${paper.year}.`
+}
+
+const h2 =
+  "mb-4 border-b border-gray-200 pb-1 text-xl/7 font-extrabold tracking-wide text-gray-900 uppercase dark:border-gray-700 dark:text-gray-300"
+const item = "flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+const date = "shrink-0 text-sm font-semibold whitespace-nowrap text-gray-500 dark:text-gray-400"
+const list =
+  "list-disc space-y-1 pl-5 text-base/6 text-gray-700 marker:text-gray-400 dark:text-gray-300 dark:marker:text-gray-500"
+---
+
+<Layout title={`CV | ${name}`} description={`Curriculum vitae of ${name}.`}>
+  <article class="flex flex-col gap-10 pb-8">
+    <header class="flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h1 class="text-3xl/9 font-extrabold text-gray-900 dark:text-gray-200">{name}</h1>
+        <p class="text-base text-gray-600 dark:text-gray-400">
+          {cv.title}, {config.affiliation.name} · {cv.location}
+        </p>
+        <p class="text-base">
+          <a
+            href={"mailto:" + config.email}
+            class="font-semibold text-emerald-700 underline hover:text-emerald-600 dark:text-emerald-300 dark:hover:text-emerald-200"
+            >{config.email}</a
+          >
+        </p>
+      </div>
+      <a
+        href="/cv.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-h-9 items-center gap-2 rounded-md border border-emerald-700 px-3 text-sm font-semibold text-emerald-700 transition-[background-color,color,transform] duration-150 hover:bg-emerald-700 hover:text-white active:scale-[0.96] dark:border-emerald-300 dark:text-emerald-300 dark:hover:bg-emerald-300 dark:hover:text-gray-900"
+      >
+        <FontAwesomeIcon icon={faFilePdf} className="inline-block size-4" />
+        Download PDF
+      </a>
+    </header>
+
+    <section>
+      <h2 class={h2}>Education</h2>
+      <ul class="flex flex-col gap-2">
+        {
+          cv.education.map((e) => (
+            <li>
+              <div class="text-lg/6 font-bold text-gray-900 dark:text-gray-300">
+                {e.institution}
+              </div>
+              <div class="text-base text-gray-600 dark:text-gray-400">{e.degree}</div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section>
+      <h2 class={h2}>Research Interests</h2>
+      <p class="text-base/7 text-gray-700 dark:text-gray-300">{cv.research_interests}</p>
+    </section>
+
+    <section>
+      <h2 class={h2}>Professional Experience</h2>
+      <div class="flex flex-col gap-6">
+        {
+          cv.experience.map((x) => (
+            <div class="flex flex-col gap-2">
+              <div class={item}>
+                <div>
+                  <span class="text-lg/6 font-bold text-gray-900 dark:text-gray-300">{x.role}</span>
+                  <span class="block text-base text-emerald-700 dark:text-emerald-300">
+                    {x.org}
+                  </span>
+                </div>
+                <span class={date}>{x.period}</span>
+              </div>
+              {x.bullets && (
+                <ul class={list}>
+                  {x.bullets.map((b) => (
+                    <li>{b}</li>
+                  ))}
+                </ul>
+              )}
+              {x.projects?.map((p) => (
+                <div class="mt-1">
+                  <div class="text-base font-semibold text-gray-800 italic dark:text-gray-200">
+                    {p.name}
+                  </div>
+                  {p.bullets && (
+                    <ul class={list + " mt-1"}>
+                      {p.bullets.map((b) => (
+                        <li>{b}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))}
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section>
+      <h2 class={h2}>Funding</h2>
+      <ul class="flex flex-col gap-3">
+        {
+          cv.funding.map((f) => (
+            <li>
+              <div class="text-base/6 font-semibold text-gray-900 dark:text-gray-300">
+                {f.title}
+              </div>
+              <div class="text-sm text-gray-600 dark:text-gray-400">{f.detail}</div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section>
+      <h2 class={h2}>Publications</h2>
+      <ol
+        class="flex list-decimal flex-col gap-2 pl-6 text-base/6 text-gray-700 marker:text-sm marker:text-gray-400 dark:text-gray-300"
+      >
+        {papers.map((paper) => <li set:html={citationHtml(paper)} />)}
+      </ol>
+      <p class="mt-3 text-sm text-gray-500">
+        With links and BibTeX on the <a
+          href="/publications"
+          class="text-emerald-700 underline dark:text-emerald-300">publications page</a
+        >.
+      </p>
+    </section>
+
+    <section>
+      <h2 class={h2}>Patents</h2>
+      <ul class="flex flex-col gap-3">
+        {
+          cv.patents.map((p) => (
+            <li>
+              <div class="text-base/6 font-semibold text-gray-900 dark:text-gray-300">
+                {p.title}
+              </div>
+              <div class="text-sm text-gray-600 dark:text-gray-400">{p.detail}</div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section>
+      <h2 class={h2}>Invited Talks</h2>
+      <ul class="flex flex-col gap-3">
+        {
+          cv.talks.map((t) => (
+            <li class={item}>
+              <div>
+                <div class="text-base/6 font-semibold text-gray-900 dark:text-gray-300">
+                  “{t.title}”
+                </div>
+                <div class="text-sm text-gray-600 dark:text-gray-400">{t.venue}</div>
+              </div>
+              <span class={date}>{t.date}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section>
+      <h2 class={h2}>Awards</h2>
+      <ul class={list}>{cv.awards.map((a) => <li>{a}</li>)}</ul>
+    </section>
+
+    <section>
+      <h2 class={h2}>Professional Service</h2>
+      <ul class={list}>{cv.service.map((s) => <li>{s}</li>)}</ul>
+    </section>
+
+    <section>
+      <h2 class={h2}>Teaching</h2>
+      <TeachingList />
+    </section>
+
+    <section>
+      <h2 class={h2}>Skills</h2>
+      <dl class="grid grid-cols-1 gap-x-4 gap-y-1 text-base/6 sm:grid-cols-[auto_1fr]">
+        {
+          cv.skills.map((s) => (
+            <>
+              <dt class="font-semibold text-gray-900 dark:text-gray-300">{s.label}</dt>
+              <dd class="mb-2 text-gray-700 sm:mb-0 dark:text-gray-300">{s.value}</dd>
+            </>
+          ))
+        }
+      </dl>
+    </section>
+  </article>
+</Layout>

@@ -12,9 +12,6 @@ export default defineConfig({
     react(),
     sitemap(), // https://docs.astro.build/en/guides/integrations-guide/sitemap/
   ],
-  redirects: {
-    "/cv": "/cv.pdf",
-  },
   markdown: {
     remarkPlugins: [
       [emoji, { accessible: true }], // https://github.com/rhysd/remark-emoji

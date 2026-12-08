@@ -1,0 +1,14 @@
+---
+import TeachingList from "../components/TeachingList.astro"
+import Layout from "../layouts/Layout.astro"
+import { getConfig, fullName } from "../lib/config"
+
+const name = fullName(getConfig())
+---
+
+<Layout title={`Teaching | ${name}`} description={`Teaching by ${name}.`}>
+  <section class="pb-8">
+    <h2 class="mb-4 pt-0 text-2xl/8 font-extrabold text-gray-900 dark:text-gray-300">teaching</h2>
+    <TeachingList />
+  </section>
+</Layout>
