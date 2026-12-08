@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://kukjinjang.com/">
 <meta http-equiv="refresh" content="0; url=https://kukjinjang.com/">
 <meta name="robots" content="noindex">
-<script>location.replace("https://kukjinjang.com" + location.pathname.replace(/^\/(publications)\/?$/, "/$1") + location.hash);</script>
+<script>location.replace("https://kukjinjang.com" + (/^\/publications\/?$/.test(location.pathname) ? "/publications" : "/"));</script>
 </head>
 <body><p>This site has moved to <a href="https://kukjinjang.com/">kukjinjang.com</a>.</p></body>
 </html>
