@@ -9,8 +9,10 @@ location: Seoul, South Korea
 education:
   - institution: University of Pennsylvania, School of Engineering and Applied Science
     degree: Postdoctoral Fellow in Computer and Information Science
+    advisor: "Advisors: Insup Lee, James Weimer, and Kevin B. Johnson"
   - institution: University of Pennsylvania, School of Engineering and Applied Science
     degree: Ph.D. in Electrical and Systems Engineering
+    advisor: "Advisor: Rahul Mangharam"
   - institution: University of Pennsylvania, The Wharton School
     degree: A.M. in Statistics
   - institution: Princeton University
@@ -19,11 +21,11 @@ education:
     degree: Sc.B. in Computer Engineering (Signal Processing specialty)
 
 research_interests: >
-  Applied AI researcher developing trustworthy AI systems for health AI, cyber-physical systems,
-  and autonomous real-world environments. Research spans medical AI, cyber-physical systems,
-  autonomous systems, uncertainty quantification, multimodal learning, and efficient deployment.
-  Focused on building AI systems that are uncertainty-aware, adaptive, multimodal, and reliable
-  under changing real-world conditions.
+  Trustworthy Active Ambient Intelligence: AI systems in everyday environments that perceive,
+  reason, seek information, and act to support people safely. Interests include active and
+  multimodal intelligence, uncertainty quantification and self-aware AI, adaptive and
+  resource-efficient learning, and medical cyber-physical systems, with healthcare as a major
+  application area.
 
 experience:
   - role: Assistant Professor (tenure-track)
@@ -32,57 +34,13 @@ experience:
     bullets:
       - Principal Investigator, TRIA (Trustworthy Intelligence for Autonomous Systems) Research Group
   - role: Postdoctoral Fellow
-    org: University of Pennsylvania (advised by Insup Lee, James Weimer, and Kevin B. Johnson)
+    org: University of Pennsylvania
     period: Jan 2022 – Sep 2025
-    projects:
-      - name: Uncertainty Quantification and Robustness for Machine Learning in Medicine and Robotics
-        bullets:
-          - Led a project on distribution shift recovery with reinforcement learning, improving classification accuracy by 14.2%
-          - Improved F1 score by 3.13% in robust ECG classification with a memory-based deep learning architecture
-          - Improved motion prediction coverage by 13.08% in F1/10 racing using imprecise Bayesian neural networks
-          - Lead developer of a credal deep evidential classification approach with aleatoric and epistemic uncertainty
-          - Uncertainty quantification to discover model weaknesses and improve the robustness of ECG classification
-      - name: Artificial Intelligence for Ophthalmology and Oculomics
-        bullets:
-          - Led group research across five projects, coordinating research directions with clinicians
-          - Multimodal generative diffusion model for predicting visual fields in glaucoma patients
-          - Pretraining and fine-tuning Llama 3-8B for an ophthalmology-specific LLM agent system
-          - Mixed-modality datasets and evaluation benchmark for ophthalmology
-          - Neural network model with PAC safety guarantees for fundus image-based visual acuity assessment
-          - Image biomarkers for mobile monitoring of Graves' disease and large-scale glaucoma screening
-          - Contributed to four project proposals for departmental, NSF, and NIH funding
-      - name: Multimodal and Large Language Models for Improving Patient–Provider Interaction
-        bullets:
-          - Natural language and speech processing for real-time sentiment analysis in clinical conversation
-          - Modality-importance score to assess modality bias in video question-answering datasets and generative AI
-          - Interpretable and extensible AI for robust video question answering
-          - LLM- and VLM-based applications for automated clinical interaction analysis and clinical agenda setting
-          - Designed the method and obtained IRB approval for crowdsourced patient–clinician interaction dataset curation
-          - Contributed to three project proposals for departmental and NIH funding
-  - role: Ph.D. Candidate
-    org: Electrical and Systems Engineering, University of Pennsylvania (advised by Rahul Mangharam)
-    period: Sep 2014 – Dec 2021
-    projects:
-      - name: Computer-Aided Clinical Trials for Implantable Cardiac Devices
-        bullets:
-          - Developed a virtual heart model and evaluation methodology with clinicians and biophysicists
-          - Modeled cardiac signals with timed automata and data-driven methods to generate synthetic cohorts
-          - Statistical framework for evaluating cardiac devices with virtual cohorts in computer-aided clinical trials
-          - Demonstrated a 68.8% reduction in cohort size for comparable power in computer-aided clinical trials for ICDs
-      - name: Reinforcement Learning for Unmanned Aircraft System Collision Avoidance (Best Paper of Session Award)
-        bullets:
-          - Collision avoidance policy learned with reinforcement learning and curriculum learning
-          - PPO-based controller and custom OpenAI Gym environment (TensorFlow, RLlib)
-          - Experiments on the Crazyflie platform in a Vicon environment with ROS
-          - 99.1–100% collision avoidance rate with a 1000× improvement in computation time over the baseline
-      - name: Data-Driven Methods for Electroanatomic Mapping in Cardiac Ablation for Atrial Fibrillation
-        bullets:
-          - Analyzed electroanatomic data from patients undergoing catheter ablation for atrial fibrillation
-          - Improved sensitivity by 7.88% with Gaussian processes for identifying low-voltage (scar) regions
-      - name: Content-Coupled Activity Surface
-        bullets:
-          - Activity surface with embedded sensors and electroluminescent panels for interactive yoga
-          - C++ firmware for sensing and actuation, and a Node.js backend service
+    bullets:
+      - Uncertainty quantification and robustness for machine learning in medicine and robotics
+      - AI for ophthalmology and oculomics, leading five projects with clinicians
+      - Multimodal and large language models for analyzing patient–provider interaction
+      - Contributed to seven funding proposals (departmental, NSF, NIH)
   - role: Researcher
     org: Medical IT Research Center, Korea Electronics Technology Institute (KETI)
     period: Sep 2011 – Jun 2014

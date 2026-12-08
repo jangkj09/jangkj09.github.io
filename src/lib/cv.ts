@@ -19,7 +19,7 @@ export interface CvExperience extends CvBullets {
 export interface CvData {
   title: string
   location: string
-  education: { institution: string; degree: string }[]
+  education: { institution: string; degree: string; advisor?: string }[]
   research_interests: string
   experience: CvExperience[]
   funding: { title: string; detail: string }[]
