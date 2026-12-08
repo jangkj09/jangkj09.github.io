@@ -1,13 +1,14 @@
 first_name: Kuk Jin
 last_name: Jang
-email: jangkj@seas.upenn.edu
+email: jangkj@hongik.ac.kr
 
 linkedin_username: kuk-jin-jang-9a971014
 research_gate_profile: Kuk-Jang
 scholar_userid: HFajZtgAAAAJ
 
 description: >
-  Machine Learning Researcher for Trustworthy AI.
+  Assistant Professor @ Hongik University | Trustworthy Active Ambient Intelligence |
+  Multimodal AI, Reliable Reasoning & Adaptive Agents | Recruiting Graduate Students
 footer_message: >
   Feel free to reach out through email.
 
@@ -23,5 +24,5 @@ nav_links:
     new_tab: true
 
 affiliation:
-  name: PRECISE University of Pennsylvania
-  url: https://precise.seas.upenn.edu/
+  name: Department of Computer Engineering, Hongik University
+  url: https://wwwce.hongik.ac.kr/
