@@ -1,3 +1,33 @@
+- period: Sep 2026 - Dec 2026
+  course: "Fundamental Machine Learning (기계학습기초): ML Foundations → Language Models from Scratch"
+  code: "101617"
+  role: Instructor
+  institution: Hongik University
+
+- period: Sep 2026 - Dec 2026
+  course: "Topics on Artificial Intelligence (인공지능특강): LLMs: From Stack to Systems, graduate seminar"
+  code: "1076004"
+  role: Instructor
+  institution: Hongik University
+
+- period: Mar 2026 - Jun 2026
+  course: Numerical Methods (수치해석)
+  code: "012308"
+  role: Instructor
+  institution: Hongik University
+
+- period: Sep 2025 - Jun 2026
+  course: Creative Capstone Design
+  code: 101811, 101817
+  role: Instructor
+  institution: Hongik University
+
+- period: Sep 2025 - Dec 2025
+  course: Discrete Mathematics (이산수학)
+  code: "012206"
+  role: Instructor
+  institution: Hongik University
+
 - period: Jan 2024 - May 2024
   course: Topics in Internet of Medical Things
   code: CIS7000
@@ -9,12 +39,21 @@
 
 - period: Aug 2023 - Dec 2023
   course: Embedded Software for Life-Critical IoT/CPS Applications
-  code: CIS441/541
+  code: CIS4410/5410
   role: Co-Instructor
   institution: University of Pennsylvania
   # highlights:
   #   - Presented lecture on pacemaker algorithm modeling and verification required for final class project
   #   - Discussed and developed an updated version of class assignments and final project
+
+- period: Aug 2020 - Dec 2020
+  course: F1/10 Autonomous Racing Cars
+  code: ESE6150
+  role: Teaching Assistant
+  institution: University of Pennsylvania
+  # highlights:
+  #   - Assisted with the planning of assignments in localization module
+  #   - Prepared and taught 2-part lecture on scan-matching algorithm in localization module
 
 - period: Aug 2017 - Dec 2017
   course: Digital Twins - Model-based Embedded Systems

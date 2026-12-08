@@ -7,7 +7,7 @@ const NEWS_DATE_PREFIX = /^\d{4}-\d{2}-\d{2}/ // YYYY-MM-DD
 
 const parseIndexedYaml = (text: string) =>
   (YAML.parse(text) as Record<string, unknown>[]).map((item, index) => ({
-    id: String(index),
+    id: String(index).padStart(4, "0"), // zero-pad so string-sorted ids keep file order
     ...item,
   }))
 
