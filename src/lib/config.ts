@@ -12,7 +12,12 @@ export interface NavLink {
   new_tab: boolean
 }
 
+export const THEMES = ["modern", "classic", "tria"] as const
+export type ThemeName = (typeof THEMES)[number]
+
 export interface SiteConfig {
+  theme?: ThemeName
+
   first_name: string
   last_name: string
   email: string
@@ -37,6 +42,10 @@ export function getConfig(): SiteConfig {
   cached = YAML.parse(fs.readFileSync(CONFIG_PATH, "utf-8"))
   if (!cached) throw `Failed to read ${CONFIG_PATH}`
   return cached
+}
+
+export function themeName(config: SiteConfig): ThemeName {
+  return config.theme && THEMES.includes(config.theme) ? config.theme : "modern"
 }
 
 export function fullName(config: SiteConfig): string {

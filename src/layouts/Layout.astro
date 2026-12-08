@@ -10,7 +10,7 @@ import {
 import { faGoogleScholar, faLinkedin, faResearchgate } from "@fortawesome/free-brands-svg-icons"
 import { Font } from "astro:assets"
 import { ClientRouter } from "astro:transitions"
-import { getConfig, fullName } from "../lib/config"
+import { THEMES, getConfig, fullName, themeName } from "../lib/config"
 import "../styles/global.css"
 
 interface Props {
@@ -25,12 +25,13 @@ const config = getConfig()
 const name = fullName(config)
 const footerYear = new Date().getFullYear()
 const navLinks = config.nav_links
+const siteTheme = themeName(config)
 
 const ogKey = pathname === "/" ? "index" : pathname.replace(/^\/+|\/+$/g, "")
 const ogImageURL = new URL(`/open-graph/${ogKey}.png`, Astro.url.origin).href
 ---
 
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth" data-theme={siteTheme}>
   <head>
     <meta charset="utf-8" />
     <link rel="icon" href="/favicon-tria.ico" sizes="48x48" />
@@ -55,7 +56,24 @@ const ogImageURL = new URL(`/open-graph/${ogKey}.png`, Astro.url.origin).href
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageURL} />
 
-    <Font cssVariable="--font-inter" preload />
+    <Font cssVariable="--font-inter" preload={siteTheme !== "classic"} />
+    <Font cssVariable="--font-roboto" preload={siteTheme === "classic"} />
+    <script is:inline define:vars={{ themes: THEMES }}>
+      // Theme preview: ?theme=<name> overrides the configured theme for this browser tab.
+      // ?theme=reset clears the preview.
+      ;(() => {
+        const KEY = "theme-preview"
+        const apply = (doc) => {
+          const param = new URLSearchParams(location.search).get("theme")
+          if (param === "reset") sessionStorage.removeItem(KEY)
+          else if (param && themes.includes(param)) sessionStorage.setItem(KEY, param)
+          const preview = sessionStorage.getItem(KEY)
+          if (preview && themes.includes(preview)) doc.documentElement.dataset.theme = preview
+        }
+        apply(document)
+        document.addEventListener("astro:before-swap", (event) => apply(event.newDocument))
+      })()
+    </script>
     <ClientRouter />
   </head>
   <body

@@ -3,8 +3,15 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@import "./themes.css";
+
 @theme inline {
-  --font-sans: var(--font-inter);
+  --font-sans: var(--theme-font);
+  --color-accent-200: var(--accent-200);
+  --color-accent-300: var(--accent-300);
+  --color-accent-400: var(--accent-400);
+  --color-accent-600: var(--accent-600);
+  --color-accent-700: var(--accent-700);
 }
 
 html {

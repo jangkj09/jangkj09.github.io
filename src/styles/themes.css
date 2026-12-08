@@ -1,0 +1,48 @@
+/*
+ * Color and font themes. Pick one with `theme:` in src/content/config.yaml.
+ * Preview any theme on the live site by adding ?theme=<name> to a URL.
+ *
+ * Each theme sets:
+ *   --theme-font        body and heading font
+ *   --accent-700/600    links and highlights in light mode (600 = hover)
+ *   --accent-300/200    the same in dark mode (200 = hover)
+ *   --accent-400        small accents (tab underline in dark mode)
+ * To add a theme, copy a block, rename it, and add the name to THEMES in src/lib/config.ts.
+ */
+
+/* modern: Inter with green accents (the 2026 rewrite) */
+:root,
+[data-theme="modern"] {
+  --theme-font: var(--font-inter);
+  --accent-200: #a7f3d0;
+  --accent-300: #6ee7b7;
+  --accent-400: #34d399;
+  --accent-600: #059669;
+  --accent-700: #047857;
+}
+
+/* classic: Roboto with magenta accents, like the previous al-folio site */
+[data-theme="classic"] {
+  --theme-font: var(--font-roboto);
+  --accent-200: #7cc3d9;
+  --accent-300: #2698ba;
+  --accent-400: #2698ba;
+  --accent-600: #d12bc7;
+  --accent-700: #b509ac;
+}
+[data-theme="classic"] body {
+  font-weight: 300;
+}
+[data-theme="classic"] h2 {
+  font-weight: 300;
+}
+
+/* tria: Inter with the TRIA logo navy and cyan */
+[data-theme="tria"] {
+  --theme-font: var(--font-inter);
+  --accent-200: #a5ecfc;
+  --accent-300: #4fd6f9;
+  --accent-400: #4fd6f9;
+  --accent-600: #2d5a8c;
+  --accent-700: #1f3a5f;
+}

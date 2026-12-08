@@ -2,6 +2,10 @@ first_name: Kuk Jin
 last_name: Jang
 email: jangkj@hongik.ac.kr
 
+# Color and font theme: modern (Inter, green), classic (Roboto, magenta, like the old site),
+# or tria (Inter, TRIA navy and cyan). Preview any of them with ?theme=<name> in the URL.
+theme: classic
+
 linkedin_username: kuk-jin-jang-9a971014
 research_gate_profile: Kuk-Jang
 scholar_userid: HFajZtgAAAAJ
