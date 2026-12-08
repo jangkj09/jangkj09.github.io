@@ -1,14 +1,8 @@
-- title: Active and Multimodal Intelligence
-  summary: Integrating speech, video, sensor and clinical data, estimating how reliable each modality is, and deciding which observation or piece of information is worth seeking next, in streaming settings with incomplete observations.
-
-- title: Trustworthy and Self-Aware Intelligence
-  summary: Uncertainty quantification, conformal risk control and statistical verification, so that AI systems recognize their own limits, check their reasoning against evidence, and know when to act, seek more information, or defer to a human.
-
-- title: Adaptive and Resource-Efficient Intelligence
-  summary: Small specialized models that run locally and escalate only when needed, recovery from distribution shift, and dynamic orchestration of agents and compute under real-world constraints.
-
 - title: Ambient Clinical Intelligence
   summary: Assisting clinicians, not replacing them, in patient–physician conversations - tracking patient agendas and unresolved questions in streaming clinical dialogue, multimodal outpatient datasets, speaker-role identification, and privacy protection for clinical video.
+
+- title: Verifiable Reasoning with Reinforcement Learning
+  summary: Reinforcement learning with verifiable rewards for language models that reason over knowledge graphs, rewarding reasoning steps that can be checked against evidence rather than only the final answer, so that correct answers come with valid reasoning.
 
 - title: AI for Ophthalmology and Oculomics
   summary: Visual field progression prediction with diffusion models and conformal risk control, retinal image assessment with PAC guarantees, compact domain-specific language models for ophthalmology, and oculomics for cardiovascular risk.
