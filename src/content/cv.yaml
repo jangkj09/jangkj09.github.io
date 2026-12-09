@@ -66,6 +66,8 @@ funding:
     detail: ASSET/IBI Trustworthy AI for Medicine Grant, 2024 (Contributor)
 
 patents:
+  - title: Apparatus and method for real-time conversation agenda state tracking
+    detail: Kuk Jin Jang, Jaewoo Kim, Hyoungjun Kim, Kwangho Lee, Gibae Son. Korean Patent Application 10-2026-0211835, filed Oct 2026 (pending)
   - title: Methods, systems and computer readable media involving a content-coupled physical activity surface
     detail: Rahul Mangharam, Orkan Telhan, Kuk Jin Jang, Matthew Edward O'Kelly. US Patent US10642360B2, filed Dec 2015, granted May 2020
 
