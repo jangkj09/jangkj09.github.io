@@ -11,7 +11,7 @@ directions:
 
 Before Hongik, I was a Postdoctoral Research Scientist at the University of Pennsylvania, working on
 uncertainty quantification, AI for ophthalmology, multimodal AI for clinical conversations, and motion
-prediction for autonomous racing. My PhD, also at Penn, focused on medical cyber-physical systems,
+prediction for autonomous racing. My PhD at Penn focused on medical cyber-physical systems,
 including computer-aided clinical trials for implantable cardiac devices, and on reinforcement
 learning for drone collision avoidance.
 
