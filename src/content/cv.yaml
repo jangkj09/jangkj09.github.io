@@ -1,4 +1,4 @@
-# Source for the /cv page. Mirrors the PDF CV (public/cv.pdf, May 2026 version).
+# Source for the /cv page. The PDF CV (cv/kuk_jang_cv.tex -> public/cv.pdf) carries more detail; keep shared facts in sync.
 # Publications and teaching are not repeated here: the page reads them from
 # papers.bib and teaching.yaml so they stay in one place.
 # Education is shown without years on purpose.

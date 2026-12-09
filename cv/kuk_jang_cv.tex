@@ -1,0 +1,308 @@
+% Curriculum vitae of Kuk Jin Jang.
+% Build:  cd cv && latexmk -pdf kuk_jang_cv.tex && cp kuk_jang_cv.pdf ../public/cv.pdf
+% Works on Overleaf as a single file (pdfLaTeX).
+% This PDF carries more detail than the /cv web page (src/content/cv.yaml); keep shared facts in sync.
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.75in,top=0.65in,bottom=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[sfdefault,light]{roboto}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+
+\definecolor{accent}{HTML}{B509AC}
+\definecolor{muted}{HTML}{6B7280}
+\definecolor{rulegray}{HTML}{D1D5DB}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.07}
+\renewcommand{\bfdefault}{b}
+
+% Section headings: accent caps with a thin rule.
+\titleformat{\section}{\needspace{8\baselineskip}\large\bfseries\color{accent}}{}{0pt}{\MakeUppercase}[\vspace{-0.6em}{\color{rulegray}\rule{\linewidth}{0.6pt}}]
+\titlespacing*{\section}{0pt}{1.1em}{0.6em}
+
+% \entry{left}{right date}: one line with a right-aligned date.
+\newcommand{\entry}[2]{\par\noindent\begin{minipage}[t]{\dimexpr\linewidth-8.5em}\raggedright #1\end{minipage}\hfill\begin{minipage}[t]{8.3em}\leavevmode\raggedleft\small\color{muted}\mbox{#2}\end{minipage}\par\vspace{0.3em}}
+% \subline{text}: muted detail line under an entry.
+\newcommand{\subline}[1]{\vspace{-0.1em}{\small\color{muted} #1\par}\vspace{0.35em}}
+% \project{name}: a project heading inside an experience entry.
+\newcommand{\project}[1]{\par\vspace{0.15em}{\small\itshape #1}\par\vspace{0.1em}}
+\newcommand{\subheading}[1]{\par\vspace{0.25em}{\small\bfseries\color{accent}\MakeUppercase{#1}}\par\vspace{0.35em}}
+\newcommand{\skill}[2]{\noindent\textbf{#1:} #2\par\vspace{0.2em}}
+\newlist{bullets}{itemize}{1}
+\setlist[bullets]{label=\textcolor{muted}{\textbullet},leftmargin=1.2em,itemsep=0.05em,parsep=0pt,topsep=0pt,before=\small,after=\vspace{0.35em}}
+\newenvironment{pubs}[1]{\begin{enumerate}[label=\textcolor{muted}{#1\arabic*.},leftmargin=2.4em,itemsep=0.3em,topsep=0pt]\small}{\end{enumerate}\vspace{0.3em}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{muted} Kuk Jin Jang --- Curriculum Vitae}
+\fancyfoot[R]{\footnotesize\color{muted} \thepage\ / \pageref{LastPage}}
+
+\begin{document}
+
+\begin{center}
+{\fontsize{24}{28}\selectfont\bfseries Kuk Jin Jang}\par\vspace{0.4em}
+{\color{muted}Assistant Professor, Department of Computer Engineering, Hongik University}\par\vspace{0.25em}
+{\small \href{mailto:jangkj@hongik.ac.kr}{\color{accent}jangkj@hongik.ac.kr} \quad\textperiodcentered\quad \href{https://kukjinjang.com}{\color{accent}kukjinjang.com} \quad\textperiodcentered\quad Seoul, South Korea}\par
+\vspace{0.2em}{\footnotesize\color{muted} Updated December 2026}
+\end{center}
+
+\section{Education}
+\entry{\textbf{University of Pennsylvania}, School of Engineering and Applied Science}{Jan 2022 -- Sep 2025}
+\subline{Postdoctoral Fellow in Computer and Information Science. Advisors: Insup Lee, James Weimer, and Kevin B. Johnson}
+\entry{\textbf{University of Pennsylvania}, School of Engineering and Applied Science}{Dec 2021}
+\subline{Ph.D. in Electrical and Systems Engineering. Advisor: Rahul Mangharam}
+\entry{\textbf{University of Pennsylvania}, The Wharton School}{Dec 2021}
+\subline{A.M. in Statistics}
+\entry{\textbf{Princeton University}}{Jan 2011}
+\subline{M.Eng. in Electrical Engineering}
+\entry{\textbf{Brown University}}{May 2009}
+\subline{Sc.B. in Computer Engineering (Signal Processing specialty)}
+
+\section{Research Interests}
+\small
+Trustworthy Active Ambient Intelligence: AI systems in everyday environments that perceive, reason, seek information, and act to support people safely. Interests include active and multimodal intelligence, uncertainty quantification and self-aware AI, adaptive and resource-efficient learning, and medical cyber-physical systems, with healthcare as a major application area.
+\normalsize
+
+\section{Professional Experience}
+\entry{\textbf{Assistant Professor} (tenure-track), Department of Computer Engineering, Hongik University}{Sep 2025 -- Present}
+\begin{bullets}
+  \item Principal Investigator, TRIA (Trustworthy Intelligence for Autonomous Systems) Research Group
+  \item Research on ambient clinical intelligence, AI for ophthalmology, verifiable reasoning with reinforcement learning, and urban flood precursor detection
+  \item Courses: Fundamental Machine Learning, Topics on Artificial Intelligence (graduate), Numerical Methods, Discrete Mathematics, Creative Capstone Design
+\end{bullets}
+
+\entry{\textbf{Postdoctoral Fellow}, University of Pennsylvania (Insup Lee, James Weimer, Kevin B. Johnson)}{Jan 2022 -- Sep 2025}
+\project{Uncertainty Quantification and Robustness for Machine Learning in Medicine and Robotics}
+\begin{bullets}
+  \item Led a project on distribution shift recovery with reinforcement learning, improving classification accuracy by 14.2\%
+  \item Improved F1 score by 3.13\% in robust ECG classification with a memory-based deep learning architecture
+  \item Improved motion prediction coverage by 13.08\% in F1/10 racing using imprecise Bayesian neural networks
+  \item Lead developer of a credal deep evidential classification approach capturing aleatoric and epistemic uncertainty
+  \item Used uncertainty quantification to discover model weaknesses and improve the robustness of ECG classification
+\end{bullets}
+\project{Artificial Intelligence for Ophthalmology and Oculomics}
+\begin{bullets}
+  \item Led group research in five projects and coordinated research directions with clinicians
+  \item Multimodal generative diffusion model for predicting visual fields in glaucoma patients
+  \item Pretrained and fine-tuned Llama 3-8B for an ophthalmology-specific LLM agent system
+  \item Curated mixed-modality datasets and built a mixed-modality evaluation benchmark for ophthalmology
+  \item Neural network model with PAC safety guarantees for fundus image-based visual acuity assessment
+  \item Image biomarkers for mobile monitoring of Graves' disease and large-scale glaucoma screening
+  \item Contributed to four funding proposals (departmental, NSF, NIH)
+\end{bullets}
+\project{Multimodal and Large Language Models for Improving Patient--Provider Interaction (with Kevin B. Johnson)}
+\begin{bullets}
+  \item Natural language and speech processing for real-time sentiment analysis in clinical conversation
+  \item Modality-importance score to assess modality bias in video question-answering datasets and generative AI
+  \item Interpretable and extensible AI approach for robust video question answering
+  \item LLM- and VLM-based applications for automated clinical interaction analysis and clinical agenda setting
+  \item Designed the method and obtained IRB approval for crowdsourced curation of a patient--clinician interaction dataset
+  \item Contributed to three funding proposals (departmental, NIH)
+\end{bullets}
+
+\entry{\textbf{Ph.D. Candidate}, Electrical and Systems Engineering, University of Pennsylvania (Rahul Mangharam)}{Sep 2014 -- Dec 2021}
+\project{Computer-Aided Clinical Trials for Implantable Cardiac Devices}
+\begin{bullets}
+  \item Developed a virtual heart model and evaluation methodology with a team of clinicians and biophysicists
+  \item Modeled cardiac signals with timed automata and data-driven methods to generate synthetic cohorts
+  \item Statistical framework for evaluating cardiac devices with virtual cohorts in computer-aided clinical trials
+  \item Showed a 68.8\% reduction in cohort size for comparable power in computer-aided clinical trials for ICDs
+\end{bullets}
+\project{Reinforcement Learning for Unmanned Aircraft System Collision Avoidance (Best Paper of Session Award)}
+\begin{bullets}
+  \item Learned a collision avoidance policy with reinforcement learning and curriculum learning
+  \item Implemented a PPO-based controller and a custom OpenAI Gym environment (TensorFlow, RLlib)
+  \item Ran experiments on the Crazyflie platform in a Vicon environment with ROS
+  \item Achieved 99.1--100\% collision avoidance with a 1000$\times$ reduction in computation time over the baseline
+\end{bullets}
+\project{Data-Driven Electroanatomic Mapping for Cardiac Ablation in Atrial Fibrillation}
+\begin{bullets}
+  \item Analyzed electroanatomic data from patients undergoing catheter ablation for atrial fibrillation
+  \item Improved sensitivity by 7.88\% with Gaussian processes in identifying low-voltage (scar) regions
+\end{bullets}
+\project{Content-Coupled Activity Surface}
+\begin{bullets}
+  \item Activity surface with embedded sensors and electroluminescent panels for interactive yoga (US Patent 10,642,360)
+  \item C++ firmware for sensing and actuation, and a Node.js back-end service
+\end{bullets}
+
+\entry{\textbf{Researcher}, Medical IT Research Center, Korea Electronics Technology Institute (KETI)}{Sep 2011 -- Jun 2014}
+\begin{bullets}
+  \item Image processing algorithm for immunoassay measurement quantification
+  \item Embedded system for data acquisition and hardware control of bio-MEMS sensors
+  \item Five publications and a research grant proposal
+\end{bullets}
+
+\entry{\textbf{Research Assistant}, Princeton University (Naveen Verma)}{Jan 2011 -- Sep 2011}
+\begin{bullets}
+  \item Active-learning algorithms for patient-specific atrial fibrillation detection
+  \item Improved detection specificity and demonstrated scalability of patient-specific approaches
+\end{bullets}
+
+\section{Funding}
+\entry{\textbf{Development of Urban Flood Detection and Prediction Technology Using Integrated Urban Information}}{2026 -- 2029}
+\subline{Ministry of Climate, Energy and Environment, RS-2026-25502323 (Co-I)}
+\entry{\textbf{Robust ECG Classification across Diverse Datasets and Demographics}}{2025 -- 2026}
+\subline{Hongik University New Faculty Research Support Fund, 2025S140801 (PI)}
+\entry{\textbf{Interpretable and Extensible Patient--Provider Clinical Interaction Analysis for Frailty Detection with Compositional Reasoning and Vision-Language Models}}{2024}
+\subline{ASSET/IBI Trustworthy AI for Medicine Grant, University of Pennsylvania (Contributor)}
+\entry{\textbf{Trustworthy AI for Continuous Monitoring of Graves' Disease with Mobile Devices}}{2024}
+\subline{ASSET/IBI Trustworthy AI for Medicine Grant, University of Pennsylvania (Contributor)}
+
+\section{Publications}
+{\small\color{muted} \textbf{Bold}: Kuk Jin Jang. Reverse chronological order within each category.}\par\vspace{0.4em}
+\subheading{Journal Articles}
+\begin{pubs}{J}
+  \item Hyungjoo Park, Beom-Seok Oh, \textbf{Kuk Jin Jang}. ``Deep learning denoising enables rapid SEM imaging under charging conditions for FE SEM, CD SEM, and review SEM.'' \textit{Scientific Reports}, 2026. doi:\,\href{https://doi.org/10.1038/s41598-025-33273-3}{\nolinkurl{10.1038/s41598-025-33273-3}}
+  \item Kevin B Johnson, Basam Alasaly, \textbf{Kuk Jin Jang}, Eric Eaton, Sriharsha Mopidevi, Ross Koppel. ``Observer: creation of a novel multimodal dataset for outpatient care research.'' \textit{Journal of the American Medical Informatics Association}, 2026. doi:\,\href{https://doi.org/10.1093/jamia/ocaf182}{\nolinkurl{10.1093/jamia/ocaf182}}
+  \item Seungju Baek, Insup Lee, \textbf{Kuk Jin Jang}, Yongseop Han, Jin Hyun Kim. ``Low-Cost and Fast Epiretinal Membrane Detection and Quantification Based on SD-OCT.'' \textit{IEEE Access}, 2025. doi:\,\href{https://doi.org/10.1109/ACCESS.2025.3629332}{\nolinkurl{10.1109/ACCESS.2025.3629332}}
+  \item Minwook Kwon, \textbf{Kuk Jin Jang}, Seung Ju Baek, Yong Seop Han, Hyonyoung Choi, Insup Lee, Jin Hyun Kim. ``Ophtimus-V2-Tx: a compact domain-specific LLM for ophthalmic diagnosis and treatment planning.'' \textit{Scientific Reports}, 2025. doi:\,\href{https://doi.org/10.1038/s41598-025-27410-1}{\nolinkurl{10.1038/s41598-025-27410-1}}
+  \item Sriharsha Mopidevi, \textbf{Kuk Jin Jang}, Basam Alasaly, Sydney Pugh, Jean Park, Ashley Batugo, Sy Hwang, Eric Eaton, Danielle Lee Mowery, Kevin B. Johnson. ``MedVidDeID: Protecting privacy in clinical encounter video recordings.'' \textit{Journal of Biomedical Informatics}, 2025. doi:\,\href{https://doi.org/10.1016/j.jbi.2025.104901}{\nolinkurl{10.1016/j.jbi.2025.104901}}
+  \item Joshua Ong$^*$, \textbf{Kuk Jin Jang}$^*$, Seung Ju Baek, Dongyin Hu, Vivian Lin, Sooyong Jang, Alexandra Thaler, Nouran Sabbagh, Almiqdad Saeed, Minwook Kwon et al. ``Development of Oculomics Artificial Intelligence for Cardiovascular Risk Factors: A Case Study in Fundus Oculomics for HbA1c Assessment and Clinically Relevant Considerations for Clinicians.'' \textit{Asia-Pacific Journal of Ophthalmology}, 2024. \textcolor{muted}{($^*$equal contribution)}
+  \item Michele Caprio, Souradeep Dutta, \textbf{Kuk Jin Jang}, Vivian Lin, Radoslav Ivanov, Oleg Sokolsky, Insup Lee. ``Credal Bayesian Deep Learning.'' \textit{Transactions on Machine Learning Research}, 2024.
+  \item Alëna Rodionova, Yash Vardhan Pant, Connor Kurtz, \textbf{Kuk Jang}, Houssam Abbas, Rahul Mangharam. ``Learning-`N-Flying: A Learning-Based, Decentralized Mission-Aware UAS Collision Avoidance Scheme.'' \textit{ACM Trans. Cyber-Phys. Syst.}, 2021. doi:\,\href{https://doi.org/10.1145/3447624}{\nolinkurl{10.1145/3447624}}
+  \item Zhihao Jiang, Houssam Abbas, \textbf{Kuk Jin Jang}, Rahul Mangharam. ``The challenges of high-confidence medical device software.'' \textit{Computer}, 2016.
+  \item Yeong-Tai Seo, Kook-Nyung Lee, \textbf{Kuk Jin Jang}, Min-Ho Lee, HyungSu Lee, WooKyeong Seong, Yong-Kweon Kim. ``Negative ions detection in air using nano field-effect-transistor (nanoFET).'' \textit{Micro and Nano Systems Letters}, 2014. doi:\,\href{https://doi.org/10.1186/s40486-014-0007-6}{\nolinkurl{10.1186/s40486-014-0007-6}}
+  \item Hye Youn Kim, \textbf{Kuk Jin Jang}, Murugan Veerapandian, Hyung Chul Kim, Yeong Tai Seo, Kook Nyung Lee, Min-Ho Lee. ``Reusable urine glucose sensor based on functionalized graphene oxide conjugated Au electrode with protective layers.'' \textit{Biotechnology Reports}, 2014. doi:\,\href{https://doi.org/10.1016/j.btre.2014.06.003}{\nolinkurl{10.1016/j.btre.2014.06.003}}
+\end{pubs}
+
+\subheading{Conference and Workshop Papers}
+\begin{pubs}{C}
+  \item Jung-In Lee, O-Jin Kwon, Su-Nyeong Park, Hyun-Woo Kim, \textbf{Kuk-Jin Jang}. ``DIY-TFO: Do It Yourself Thoughtful Orchestra.'' \textit{International Conference on Next-generation Convergence Technology (ICNCT 2027), to appear}, 2027.
+  \item \textbf{Kuk Jin Jang}$^*$, Jaewoo Kim$^*$, Hyoungjun Kim, Kwangho Lee, Gibae Son, Hyun woo Kim. ``ATLAS: Agenda Tracking and Linking through Adaptive Selection for Streaming Clinical Dialogues under Bounded Context.'' \textit{The Third Workshop on GenAI for Health: Agentic Systems, Clinical Trust, and Future Potential (NeurIPS 2026 Workshop)}, 2026. \textcolor{muted}{($^*$equal contribution)}
+  \item Andrew Zolensky, \textbf{Kuk Jin Jang}, Janice Sabin, Andrea Hartzler, Basam Alasaly, Sriharsha Mopidevi, Mark Liberman, Kevin Johnson. ``Speaker Role Identification in Clinical Conversations.'' \textit{Pacific Symposium on Biocomputing 2026}, 2026. doi:\,\href{https://doi.org/10.1142/9789819824755_0011}{\nolinkurl{10.1142/9789819824755_0011}}
+  \item Sydney Pugh, Matthew Hill, Sy Hwang, Rachel Wu, \textbf{Kuk Jang}, Stacy Iannone, Karen O'Connor, Kyra O'Brien, Eric Eaton, Kevin Johnson. ``WATCH-SS: Developing a Trustworthy and Explainable Modular Framework for Detecting Cognitive Impairment from Spontaneous Speech.'' \textit{Pacific Symposium on Biocomputing 2026}, 2026. doi:\,\href{https://doi.org/10.1142/9789819824755_0024}{\nolinkurl{10.1142/9789819824755_0024}}
+  \item Souradeep Dutta, Michele Caprio, Vivian Lin, Matthew Cleaveland, \textbf{Kuk Jin Jang}, Ivan Ruchkin, Oleg Sokolsky, Insup Lee. ``Distributionally Robust Statistical Verification with Imprecise Neural Networks.'' \textit{28th ACM International Conference on Hybrid Systems: Computation and Control (HSCC 2025)}, 2025.
+  \item Jean Park, \textbf{Kuk Jin Jang}, Basam Alasaly, Sriharsha Mopidevi, Andrew Zolensky, Eric Eaton, Insup Lee, Kevin Johnson. ``Assessing Modality Bias in Video Question Answering Benchmarks with Multimodal Large Language Models.'' \textit{Proceedings of the AAAI Conference on Artificial Intelligence}, 2025. doi:\,\href{https://doi.org/10.1609/aaai.v39i19.34183}{\nolinkurl{10.1609/aaai.v39i19.34183}}
+  \item Wenwen Si, Vivian Lin, Bo Sun, \textbf{Kuk Jin Jang}, Rubo Xing, Almiqdad Saeed, Rina Nagatani, Oleg Sokolsky, Insup Lee, Lama Al-Aswad. ``Reliable and Interpretable Visual Field Progression Prediction with Diffusion Models and Conformal Risk Control.'' \textit{Medical Image Computing and Computer Assisted Intervention -- MICCAI 2025}, 2025. doi:\,\href{https://doi.org/10.1007/978-3-032-05182-0_53}{\nolinkurl{10.1007/978-3-032-05182-0_53}}
+  \item \textbf{Kuk Jin Jang}$^*$, Sameer Bhatti$^*$, Sydney Pugh$^*$, Chimezie Maduno, Sarang Sridhar, Sriharsha Mopidevi, Eric Eaton, Kevin B. Johnson. ``Towards a Real-time Clinical Agenda Setting System for Enhancing Clinical Interactions in Primary Care Visits.'' \textit{AAAI 2025 Workshop on Large Language Models and Generative AI for Health (GenAI4Health)}, 2025. \textcolor{muted}{($^*$equal contribution)}
+  \item Seung Ju Baek, \textbf{Kuk Jin Jang}, Sooyong Jang, Hyonyoung Choi, Minwook Kwon, Yong Seop Han, Seongjin Lee, Jin Hyun Kim, Insup Lee. ``Ophtimus-LLM: Development of a Specialized Large Language Model for Ophthalmology.'' \textit{AAAI 2025 Workshop on Large Language Models and Generative AI for Health (GenAI4Health)}, 2025.
+  \item Vivian Lin, \textbf{Kuk Jin Jang}, Souradeep Dutta, Michele Caprio, Oleg Sokolsky, Insup Lee. ``DC4L: Distribution shift recovery via data-driven control for deep learning models.'' \textit{6th Annual Learning for Dynamics \& Control Conference}, 2024.
+  \item Sooyong Jang, \textbf{Kuk Jin Jang}, Hyonyoung Choi, Yong-Seop Han, Seongjin Lee, Jin-hyun Kim, Insup Lee. ``Fundus Image-based Visual Acuity Assessment with PAC-Guarantees.'' \textit{Proceedings of the 4th Machine Learning for Health Symposium (ML4H 2024)}, 2024.
+  \item \textbf{Kuk Jin Jang}, Souradeep Dutta, Jean Park, James Weimer, Insup Lee. ``Memory Classifiers for Robust ECG Classification against Physiological Noise.'' \textit{2023 45th Annual International Conference of the IEEE Engineering in Medicine \& Biology Society (EMBC)}, 2023.
+  \item Yahan Yang, Souradeep Dutta, \textbf{Kuk Jin Jang}, Oleg Sokolsky, Insup Lee. ``Incremental Learning with Memory Regressors for Motion Prediction in Autonomous Racing.'' \textit{Proceedings of the ACM/IEEE 14th International Conference on Cyber-Physical Systems (with CPS-IoT Week 2023)}, 2023.
+  \item \textbf{Kuk Jang}, Yash Vardhan Pant, Alëna Rodionova, Rahul Mangharam. ``Learning-to-Fly RL: Reinforcement Learning-based Collision Avoidance for Scalable Urban Air Mobility.'' \textit{2020 AIAA/IEEE 39th Digital Avionics Systems Conference (DASC)}, 2020. \textbf{Best Paper of Session Award.}
+  \item Samuel Huang, Madeline Diep, \textbf{Kuk Jang}, Elizabeth M Cherry, Flavio H Fenton, Rance Cleaveland, Mikael Lindvall, Rahul Mangharam, Adam Porter. ``Towards Automated Comprehension and Alignment of Cardiac Models at the System Invariant Level.'' \textit{CSBio'20: Proceedings of the Eleventh International Conference on Computational Systems-Biology and Bioinformatics}, 2020.
+  \item Alëna Rodionova, Yash Vardhan Pant, \textbf{Kuk Jang}, Houssam Abbas, Rahul Mangharam. ``Learning-to-fly: Learning-based collision avoidance for scalable urban air mobility.'' \textit{2020 IEEE 23rd International Conference on Intelligent Transportation Systems (ITSC)}, 2020.
+  \item Jiyue He$^*$, \textbf{Kuk Jin Jang}$^*$, Katie Walsh, Jackson Liang, Sanjay Dixit, Rahul Mangharam. ``Electroanatomic Mapping to determine Scar Regions in patients with Atrial Fibrillation.'' \textit{2019 41st Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)}, 2019. \textcolor{muted}{($^*$equal contribution)}
+  \item \textbf{Kuk Jin Jang}, Yash Vardhan Pant, Bo Zhang, James Weimer, Rahul Mangharam. ``Robustness evaluation of computer-aided clinical trials for medical devices.'' \textit{Proceedings of the 10th ACM/IEEE International Conference on Cyber-Physical Systems}, 2019.
+  \item \textbf{Kuk Jang}, James Weimer, Houssam Abbas, Zhihao Jiang, Jackson Liang, Sanjay Dixit, Rahul Mangharam. ``Computer Aided Clinical Trials for Implantable Cardiac Devices.'' \textit{2018 40th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)}, 2018.
+  \item Rahul Mangharam, Houssam Abbas, Madhur Behl, \textbf{Kuk Jang}, Miroslav Pajic, Zhihao Jiang. ``Three challenges in cyber-physical systems.'' \textit{2016 8th International Conference on Communication Systems and Networks (COMSNETS)}, 2016.
+  \item Houssam Abbas, Zhihao Jiang, \textbf{Kuk Jin Jang}, Marco Beccani, Jackson Liangy, Rahul Mangharam. ``High-level modeling for computer-aided clinical trials of medical devices.'' \textit{2016 IEEE International High Level Design Validation and Test Workshop (HLDVT)}, 2016.
+  \item Houssam Abbas, \textbf{Kuk Jin Jang}, Rahul Mangharam. ``Benchmark: Nonlinear Hybrid Automata Model of Excitable Cardiac Tissue.'' \textit{3rd International Workshop on Applied Verification for Continuous and Hybrid Systems (ARCH16)}, 2016. doi:\,\href{https://doi.org/10.29007/5zfk}{\nolinkurl{10.29007/5zfk}}
+  \item Zhihao Jiang, Houssam Abbas, \textbf{Kuk Jin Jang}, Marco Beccani, Jackson Liang, Sanjay Dixit, Rahul Mangharam. ``In-silico pre-clinical trials for implantable cardioverter defibrillators.'' \textit{2016 38th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)}, 2016.
+  \item Houssam Abbas, Kuk Jin Jiang, Zhihao Jiang, Rahul Mangharam. ``Towards model checking of implantable cardioverter defibrillators.'' \textit{Proceedings of the 19th International Conference on Hybrid Systems: Computation and Control}, 2016.
+  \item \textbf{Kuk Jin Jang}, Jungmin Ryoo, Orkan Telhan, Rahul Mangharam. ``Cloud Mat: Context-aware personalization of fitness content.'' \textit{2015 IEEE International Conference on Services Computing}, 2015.
+  \item Young Hwan Kim, \textbf{Kuk-Jin Jang}, Seung-chul Lee, Chang Won Park, Hee Yong Youn. ``A robust wearable health monitoring system based on WSN.'' \textit{2013 IEEE 10th Consumer Communications and Networking Conference (CCNC)}, 2013.
+  \item Chae Young Lim, \textbf{Kuk Jin Jang}, Hyun-woo Kim, Young Hwan Kim. ``A wearable healthcare system for cardiac signal monitoring using conductive textile electrodes.'' \textit{2013 35th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)}, 2013.
+  \item Seung-Chul Lee, \textbf{Kuk-Jin Jang}, Ki-Man Jeon, Dong-Sun Kim, Young-Hwan Kim. ``Implementation of the ECG Monitoring System for Wearable Healthcare Using Quadratic Variation.'' \textit{Proceedings of the Institute of Electronics Engineering of Korea}, 2013.
+  \item Naveen Verma, Kyong Ho Lee, \textbf{Kuk Jin Jang}, Ali Shoeb. ``Enabling system-level platform resilience through embedded data-driven inference capabilities in electronic devices.'' \textit{2012 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)}, 2012.
+  \item \textbf{Kuk Jin Jang}, Guha Balakrishnan, Zeeshan Syed, Naveen Verma. ``Scalable customization of atrial fibrillation detection in cardiac monitoring devices: Increasing detection accuracy through personalized monitoring in large patient populations.'' \textit{2011 Annual International Conference of the IEEE Engineering in Medicine and Biology Society}, 2011.
+  \item Kyong Ho Lee, \textbf{Kuk Jin Jang}, Ali Shoeb, Naveen Verma. ``A data-driven modeling approach to stochastic computation for low-energy biomedical devices.'' \textit{2011 Annual International Conference of the IEEE Engineering in Medicine and Biology Society}, 2011.
+\end{pubs}
+
+\subheading{Abstracts and Posters}
+\begin{pubs}{A}
+  \item Sriharsha Mopidevi, \textbf{Kuk Jin Jang}, Basam Alasaly, Lauren Malloy, Eric Eaton, Kevin B. Johnson. ``MedVidDeID: Protecting Privacy in Clinical Encounter Video Recordings.'' \textit{AMIA 2025 Informatics Summit}, 2025.
+  \item Rubo Xing, Vivian Lin, \textbf{Kuk Jin Jang}, Wenwen Si, Bo Sun, Almiqdad Saeed, Rina Nagatani, Insup Lee, Lama Al-Aswad. ``Reevaluating Glaucoma Severity: Limitations of Mean Deviation and Insights from Archetype Analysis.'' \textit{ARVO 2025 Annual Meeting}, 2025.
+  \item Wenwen Si, Vivian Lin, Bo Sun, \textbf{Kuk Jin Jang}, Rubo Xing, Almiqdad Saeed, Rina Nagatani, Insup Lee, Lama Al-Aswad. ``Reliable and Interpretable Visual Field Progression Prediction with Diffusion Models and Conformal Prediction.'' \textit{ARVO 2025 Annual Meeting}, 2025.
+  \item Basam Alasaly, \textbf{Kuk Jin Jang}, Sriharsha Mopidevi, Kevin B. Johnson. ``Enabling REDCap as a Tool for Multimodal Video-Labeling Research.'' \textit{REDCapCon 2024}, 2024. doi:\,\href{https://doi.org/10.13140/RG.2.2.10338.54723}{\nolinkurl{10.13140/RG.2.2.10338.54723}}
+  \item Jean Park, \textbf{Kuk Jin Jang}, Souradeep Dutta, James Weimer, Insup Lee. ``Robust ECG Classification with Hierarchical Domain Knowledge.'' \textit{45th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)}, 2023.
+  \item Houssam Abbas, \textbf{Kuk Jin Jang}, Jackson Liang, Sanjay Dixit, Rahul Mangharam. ``A novel ICD morphology discriminator to improve discrimination between Ventricular and Supraventricular tachycardias.'' \textit{Heart Rhythm Society Scientific Sessions}, 2016.
+\end{pubs}
+\section{Patents}
+\entry{\textbf{Apparatus and Method for Real-Time Conversation Agenda State Tracking}}{Filed Oct 2026}
+\subline{Kuk Jin Jang, Jaewoo Kim, Hyoungjun Kim, Kwangho Lee, Gibae Son. Korean Patent Application 10-2026-0211835 (pending)}
+\entry{\textbf{Methods, Systems and Computer Readable Media Involving a Content-Coupled Physical Activity Surface}}{Granted May 2020}
+\subline{Rahul Mangharam, Orkan Telhan, Kuk Jin Jang, Matthew Edward O'Kelly. US Patent 10,642,360 B2, filed Dec 2015}
+
+\section{Invited Talks and Tutorials}
+\entry{\textbf{``The Long-Context Problem: What a Context Window Costs --- RoPE Scaling and the KV Cache''} (tutorial)}{Aug 25, 2026}
+\subline{Korea University, Department of Mathematics, AI-ML Lab (AIML@K Tutorial 2026)}
+\entry{\textbf{``Toward Uncertainty-Aware and Trustworthy Healthcare AI''}}{May 16, 2026}
+\subline{Hongik University, Department of Mechanical and Design Engineering}
+\entry{\textbf{``Learning Policies for Safe Planning and Robust Perception in Autonomous Systems''}}{Apr 18, 2024}
+\subline{Sungkyunkwan University, Department of Intelligent Robotics and Mechanical Engineering}
+\entry{\textbf{``Towards Bridging the Sim-to-Real Gap: F1Tenth Gym Environment for Learning-Based Control Policies in Autonomous Racing''}}{Dec 12, 2022}
+\subline{First Annual F1Tenth Korea Championship, KSMTE 2022}
+
+\section{Awards}
+\begin{bullets}
+  \item Top Reviewer, AISTATS 2023
+  \item Best Paper of Session, 39th Digital Avionics Systems Conference (DASC), 2020
+  \item Best PhD Colloquium Presentation Award, Department of Electrical and Systems Engineering, UPenn, 2017
+  \item Third Prize, CIS520 Machine Learning Course Competition, UPenn, 2016
+  \item First Prize (International Section), 12th Annual World Embedded Software Contest, Seoul, 2014
+\end{bullets}
+
+\section{Professional Service and Affiliations}
+\begin{bullets}
+  \item Program Committee, ICCPS 2025
+  \item Web and Social Media Co-Chair, ICCPS 2024
+  \item Program Committee, ECML-PKDD 2024
+  \item Reviewer, AAAI 2024 Spring Symposium on Clinical Foundation Models
+  \item Reviewer for AISTATS, L4DC, ICCPS, EMBC, SAFECOMP, ECML-PKDD, ACM Health, CHIL
+  \item IEEE (Young Professionals; Engineering in Medicine and Biology Society); ACM (SIGBED)
+\end{bullets}
+
+\section{Teaching}
+\subheading{Hongik University}
+\entry{Fundamental Machine Learning: ML Foundations $\rightarrow$ Language Models from Scratch \textcolor{muted}{(101617)}}{Fall 2026}
+\entry{Topics on Artificial Intelligence: LLMs, From Stack to Systems, graduate seminar \textcolor{muted}{(1076004)}}{Fall 2026}
+\entry{Numerical Methods \textcolor{muted}{(012308)}}{Spring 2026}
+\entry{Creative Capstone Design \textcolor{muted}{(101811, 101817)}}{2025 -- 2026}
+\entry{Discrete Mathematics \textcolor{muted}{(012206)}}{Fall 2025}
+
+\subheading{University of Pennsylvania}
+\entry{Topics in Internet of Medical Things \textcolor{muted}{(CIS7000)}, Co-Instructor}{Spring 2024}
+\begin{bullets}
+  \item Lecture: ``Large Language Models in Internet of Medical Things and Transformers''
+  \item Advised and evaluated students in class assignments and the final project
+\end{bullets}
+\entry{Embedded Software for Life-Critical IoT/CPS Applications \textcolor{muted}{(CIS4410/5410)}, Co-Instructor}{Fall 2023}
+\begin{bullets}
+  \item Lecture on pacemaker algorithm modeling and verification for the final class project
+  \item Updated the class assignments and final project
+\end{bullets}
+\entry{F1/10 Autonomous Racing Cars \textcolor{muted}{(ESE6150)}, Teaching Assistant}{Fall 2020}
+\begin{bullets}
+  \item Planned assignments in the localization module
+  \item Prepared and taught a two-part lecture on scan-matching algorithms
+\end{bullets}
+\entry{Digital Twins: Model-Based Embedded Systems \textcolor{muted}{(ESE6800)}, Teaching Assistant}{Fall 2017}
+\begin{bullets}
+  \item Planned assignments on cardiac modeling and pacemaker verification
+  \item Conducted oral examinations, graded all assignments, and held office hours and recitations
+\end{bullets}
+\entry{Principles of Embedded Computation \textcolor{muted}{(CIS5400, Rajeev Alur)}, Teaching Assistant}{Spring 2016}
+\begin{bullets}
+  \item Planned assignments and projects, managed course projects, and graded assignments
+  \item Held office hours and recitations
+\end{bullets}
+
+\subheading{Brown University}
+\entry{Digital Electronics Systems Design \textcolor{muted}{(ENGN 1630)}, Undergraduate Teaching Assistant}{Fall 2008}
+\begin{bullets}
+  \item Assisted students with implementing electronic circuits in the course laboratory
+\end{bullets}
+
+\section{Skills}
+\small
+\skill{Programming}{Python, MATLAB (fluent); Java, C/C++ (proficient)}
+\skill{Machine learning and statistics}{PyTorch, TensorFlow, RLlib, Ax, BoTorch}
+\skill{Embedded platforms}{ROS, Mbed, microcontrollers (MSP430, ATmega328, ARM)}
+\normalsize
+
+\end{document}
