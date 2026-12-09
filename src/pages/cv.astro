@@ -11,6 +11,10 @@ const config = getConfig()
 const name = fullName(config)
 const cv = getCv()
 const papers = getAllPapers()
+const experienceSections = [
+  ["Academic Appointments", cv.appointments],
+  ["Research Experience", cv.research_experience],
+] as const
 
 const SELF_RE = /^(?:Jang, Kuk(?: Jin|-Jin)?|Kuk(?:-Jin| Jin)? Jang)$/
 const escapeHtml = (text: string) =>
@@ -91,45 +95,51 @@ const list =
       <p class="text-base/7 text-gray-700 dark:text-gray-300">{cv.research_interests}</p>
     </section>
 
-    <section>
-      <h2 class={h2}>Professional Experience</h2>
-      <div class="flex flex-col gap-6">
-        {
-          cv.experience.map((x) => (
-            <div class="flex flex-col gap-2">
-              <div class={item}>
-                <div>
-                  <span class="text-lg/6 font-bold text-gray-900 dark:text-gray-300">{x.role}</span>
-                  <span class="block text-base text-accent-700 dark:text-accent-300">{x.org}</span>
-                </div>
-                <span class={date}>{x.period}</span>
-              </div>
-              {x.bullets && (
-                <ul class={list}>
-                  {x.bullets.map((b) => (
-                    <li>{b}</li>
-                  ))}
-                </ul>
-              )}
-              {x.projects?.map((p) => (
-                <div class="mt-1">
-                  <div class="text-base font-semibold text-gray-800 italic dark:text-gray-200">
-                    {p.name}
+    {
+      experienceSections.map(([heading, entries]) => (
+        <section>
+          <h2 class={h2}>{heading}</h2>
+          <div class="flex flex-col gap-6">
+            {entries.map((x) => (
+              <div class="flex flex-col gap-2">
+                <div class={item}>
+                  <div>
+                    <span class="text-lg/6 font-bold text-gray-900 dark:text-gray-300">
+                      {x.role}
+                    </span>
+                    <span class="block text-base text-accent-700 dark:text-accent-300">
+                      {x.org}
+                    </span>
                   </div>
-                  {p.bullets && (
-                    <ul class={list + " mt-1"}>
-                      {p.bullets.map((b) => (
-                        <li>{b}</li>
-                      ))}
-                    </ul>
-                  )}
+                  <span class={date}>{x.period}</span>
                 </div>
-              ))}
-            </div>
-          ))
-        }
-      </div>
-    </section>
+                {x.bullets && (
+                  <ul class={list}>
+                    {x.bullets.map((b) => (
+                      <li>{b}</li>
+                    ))}
+                  </ul>
+                )}
+                {x.projects?.map((p) => (
+                  <div class="mt-1">
+                    <div class="text-base font-semibold text-gray-800 italic dark:text-gray-200">
+                      {p.name}
+                    </div>
+                    {p.bullets && (
+                      <ul class={list + " mt-1"}>
+                        {p.bullets.map((b) => (
+                          <li>{b}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </section>
+      ))
+    }
 
     <section>
       <h2 class={h2}>Funding</h2>

@@ -21,7 +21,8 @@ export interface CvData {
   location: string
   education: { institution: string; degree: string; advisor?: string }[]
   research_interests: string
-  experience: CvExperience[]
+  appointments: CvExperience[]
+  research_experience: CvExperience[]
   funding: { title: string; detail: string }[]
   patents: { title: string; detail: string }[]
   talks: { title: string; venue: string; date: string }[]

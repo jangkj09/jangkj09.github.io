@@ -8,11 +8,8 @@ location: Seoul, South Korea
 
 education:
   - institution: University of Pennsylvania, School of Engineering and Applied Science
-    degree: Postdoctoral Fellow in Computer and Information Science
-    advisor: "Advisors: Insup Lee, James Weimer, and Kevin B. Johnson"
-  - institution: University of Pennsylvania, School of Engineering and Applied Science
     degree: Ph.D. in Electrical and Systems Engineering
-    advisor: "Advisor: Rahul Mangharam"
+    advisor: "Dissertation: Computer-Aided Clinical Trials for Medical Devices. Advisor: Rahul Mangharam"
   - institution: University of Pennsylvania, The Wharton School
     degree: A.M. in Statistics
   - institution: Princeton University
@@ -27,20 +24,17 @@ research_interests: >
   resource-efficient learning, and medical cyber-physical systems, with healthcare as a major
   application area.
 
-experience:
+appointments:
   - role: Assistant Professor (tenure-track)
     org: Department of Computer Engineering, Hongik University
     period: Sep 2025 – Present
     bullets:
       - Principal Investigator, TRIA (Trustworthy Intelligence for Autonomous Systems) Research Group
   - role: Postdoctoral Fellow
-    org: University of Pennsylvania
+    org: Department of Computer and Information Science, University of Pennsylvania
     period: Jan 2022 – Sep 2025
     bullets:
-      - Uncertainty quantification and robustness for machine learning in medicine and robotics
-      - AI for ophthalmology and oculomics, leading five projects with clinicians
-      - Multimodal and large language models for analyzing patient–provider interaction
-      - Contributed to seven funding proposals (departmental, NSF, NIH)
+      - "Advisors: Insup Lee, James Weimer, and Kevin B. Johnson"
   - role: Researcher
     org: Medical IT Research Center, Korea Electronics Technology Institute (KETI)
     period: Sep 2011 – Jun 2014
@@ -48,6 +42,24 @@ experience:
       - Image processing algorithm for immunoassay measurement quantification
       - Embedded system for data acquisition and hardware control of bio-MEMS sensors
       - Five publications and a research grant proposal
+
+research_experience:
+  - role: Postdoctoral Research
+    org: University of Pennsylvania
+    period: Jan 2022 – Sep 2025
+    bullets:
+      - Uncertainty quantification and robustness for machine learning in medicine and robotics
+      - AI for ophthalmology and oculomics, leading five projects with clinicians
+      - Multimodal and large language models for analyzing patient–provider interaction
+      - Contributed to seven funding proposals (departmental, NSF, NIH)
+  - role: Doctoral Research
+    org: "Electrical and Systems Engineering, University of Pennsylvania (Advisor: Rahul Mangharam)"
+    period: Sep 2014 – Dec 2021
+    bullets:
+      - Computer-aided clinical trials for implantable cardiac devices
+      - Reinforcement learning for unmanned aircraft collision avoidance (Best Paper of Session, DASC 2020)
+      - Data-driven electroanatomic mapping for cardiac ablation in atrial fibrillation
+      - Content-coupled interactive activity surface (US Patent 10,642,360)
   - role: Research Assistant
     org: Princeton University (Prof. Naveen Verma)
     period: Jan 2011 – Sep 2011
