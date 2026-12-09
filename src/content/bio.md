@@ -10,11 +10,10 @@ directions:
 3. **Adaptive and resource-efficient intelligence**
 
 Before Hongik, I was a Postdoctoral Research Scientist at the University of Pennsylvania, working on
-uncertainty quantification, AI for ophthalmology, and multimodal AI for clinical conversations.
-
-My PhD work focused on medical cyber-physical systems: computer-aided clinical trials and
-verification for implantable cardiac devices, and cardiac data analysis. I also worked on
-reinforcement learning for drone collision avoidance and interactive sensing systems.
+uncertainty quantification, AI for ophthalmology, multimodal AI for clinical conversations, and motion
+prediction for autonomous racing. My PhD, also at Penn, focused on medical cyber-physical systems,
+including computer-aided clinical trials for implantable cardiac devices, and on reinforcement
+learning for drone collision avoidance.
 
 I welcome collaborations with researchers, clinicians, and industry partners, and I am recruiting
 motivated graduate and undergraduate students.
