@@ -28,16 +28,6 @@ export default defineConfig({
         package: "@fontsource-variable/inter",
       },
     },
-    {
-      provider: fontProviders.npm({ remote: false }),
-      name: "Roboto Variable",
-      cssVariable: "--font-roboto",
-      styles: ["normal", "italic"],
-      fallbacks: ["sans-serif"],
-      options: {
-        package: "@fontsource-variable/roboto",
-      },
-    },
   ],
   vite: {
     plugins: [tailwindcss()],

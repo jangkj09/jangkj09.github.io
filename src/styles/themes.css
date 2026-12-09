@@ -11,6 +11,11 @@
  */
 
 /* modern: Inter with green accents (the 2026 rewrite) */
+:root {
+  /* classic static Roboto, loaded in Layout.astro from @fontsource/roboto@4 */
+  --font-roboto: "Roboto", sans-serif;
+}
+
 :root,
 [data-theme="modern"] {
   --theme-font: var(--font-inter);
