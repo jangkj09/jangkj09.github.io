@@ -18,9 +18,11 @@
 \usepackage[hidelinks]{hyperref}
 \urlstyle{same}
 
-\definecolor{accent}{HTML}{B509AC}
-\definecolor{muted}{HTML}{6B7280}
-\definecolor{rulegray}{HTML}{D1D5DB}
+% Hongik palette, as on tria-lab.org: medium blue, midnight blue, grays.
+\definecolor{accent}{HTML}{1833DB}
+\definecolor{heading}{HTML}{05014A}
+\definecolor{muted}{HTML}{53565F}
+\definecolor{rulegray}{HTML}{D0D0D2}
 
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
@@ -28,7 +30,7 @@
 \renewcommand{\bfdefault}{b}
 
 % Section headings: accent caps with a thin rule.
-\titleformat{\section}{\needspace{8\baselineskip}\large\bfseries\color{accent}}{}{0pt}{\MakeUppercase}[\vspace{-0.6em}{\color{rulegray}\rule{\linewidth}{0.6pt}}]
+\titleformat{\section}{\needspace{8\baselineskip}\large\bfseries\color{heading}}{}{0pt}{\MakeUppercase}[\vspace{-0.6em}{\color{rulegray}\rule{\linewidth}{0.6pt}}]
 \titlespacing*{\section}{0pt}{1.1em}{0.6em}
 
 % \entry{left}{right date}: one line with a right-aligned date.
