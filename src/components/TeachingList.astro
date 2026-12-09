@@ -1,7 +1,15 @@
 ---
 import { getCollection } from "astro:content"
 
-const teachingItems = (await getCollection("teaching")).map(({ data }) => data)
+interface Props {
+  /** Teaching tab: only courses taught as instructor (no TA roles). The CV shows everything. */
+  instructorOnly?: boolean
+}
+const { instructorOnly = false } = Astro.props
+
+const teachingItems = (await getCollection("teaching"))
+  .map(({ data }) => data)
+  .filter((item) => !instructorOnly || !/teaching assistant/i.test(item.role))
 
 // "Sep 2026 - Dec 2026" -> "Fall 2026"; "Sep 2025 - Jun 2026" -> "2025–26"
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
