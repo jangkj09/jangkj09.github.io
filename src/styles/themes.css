@@ -30,11 +30,15 @@
   --accent-600: #d12bc7;
   --accent-700: #b509ac;
 }
+/* Old al-folio site: 16px, 1.5 line height, black text, plain line wrapping */
 [data-theme="classic"] body {
   font-weight: 300;
-  /* 16px with 1.5 line height, as on the old al-folio site (the default is 18px/28px) */
   font-size: 1rem;
   line-height: 1.5rem;
+  text-wrap: wrap;
+}
+[data-theme="classic"]:not(.dark) body {
+  color: #000;
 }
 [data-theme="classic"] h2 {
   font-weight: 300;
@@ -60,11 +64,15 @@
   --accent-600: #05014a;
   --accent-700: #1833db;
 }
+/* Old al-folio site: 16px, 1.5 line height, black text, plain line wrapping */
 [data-theme="hongik"] body {
   font-weight: 300;
-  /* 16px with 1.5 line height, as on the old al-folio site (the default is 18px/28px) */
   font-size: 1rem;
   line-height: 1.5rem;
+  text-wrap: wrap;
+}
+[data-theme="hongik"]:not(.dark) body {
+  color: #000;
 }
 [data-theme="hongik"] h2 {
   font-weight: 300;
