@@ -82,3 +82,14 @@
 [data-theme="hongik"] h2 {
   font-weight: 300;
 }
+
+/* Name heading in the Roboto themes: first name light, last name bold.
+   Static Roboto has no 600/900 weights, so the default semibold/black would both render as bold. */
+[data-theme="classic"] h1:has(strong),
+[data-theme="hongik"] h1:has(strong) {
+  font-weight: 300;
+}
+[data-theme="classic"] h1 strong,
+[data-theme="hongik"] h1 strong {
+  font-weight: 700;
+}
