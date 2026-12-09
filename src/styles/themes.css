@@ -46,3 +46,20 @@
   --accent-600: #2d5a8c;
   --accent-700: #1f3a5f;
 }
+
+/* hongik: Roboto (light, as in classic) with the Hongik palette used on tria-lab.org:
+   medium blue #1833db, midnight blue #05014a, mint #69ebff */
+[data-theme="hongik"] {
+  --theme-font: var(--font-roboto);
+  --accent-200: #b4f5ff;
+  --accent-300: #69ebff;
+  --accent-400: #69ebff;
+  --accent-600: #05014a;
+  --accent-700: #1833db;
+}
+[data-theme="hongik"] body {
+  font-weight: 300;
+}
+[data-theme="hongik"] h2 {
+  font-weight: 300;
+}

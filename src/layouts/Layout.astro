@@ -26,6 +26,7 @@ const name = fullName(config)
 const footerYear = new Date().getFullYear()
 const navLinks = config.nav_links
 const siteTheme = themeName(config)
+const usesRoboto = siteTheme === "classic" || siteTheme === "hongik"
 
 const ogKey = pathname === "/" ? "index" : pathname.replace(/^\/+|\/+$/g, "")
 const ogImageURL = new URL(`/open-graph/${ogKey}.png`, Astro.url.origin).href
@@ -56,8 +57,8 @@ const ogImageURL = new URL(`/open-graph/${ogKey}.png`, Astro.url.origin).href
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageURL} />
 
-    <Font cssVariable="--font-inter" preload={siteTheme !== "classic"} />
-    <Font cssVariable="--font-roboto" preload={siteTheme === "classic"} />
+    <Font cssVariable="--font-inter" preload={!usesRoboto} />
+    <Font cssVariable="--font-roboto" preload={usesRoboto} />
     <script is:inline define:vars={{ themes: THEMES }}>
       // Theme preview: ?theme=<name> overrides the configured theme for this browser tab.
       // ?theme=reset clears the preview.

@@ -12,7 +12,7 @@ export interface NavLink {
   new_tab: boolean
 }
 
-export const THEMES = ["modern", "classic", "tria"] as const
+export const THEMES = ["modern", "classic", "tria", "hongik"] as const
 export type ThemeName = (typeof THEMES)[number]
 
 export interface SiteConfig {
