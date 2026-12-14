@@ -1,14 +1,14 @@
 # Source for the /cv page. The PDF CV (cv/kuk_jang_cv.tex -> public/cv.pdf) carries more detail; keep shared facts in sync.
 # Publications and teaching are not repeated here: the page reads them from
 # papers.bib and teaching.yaml so they stay in one place.
-# Education and research experience are shown without years on purpose.
+# Only the PhD year is shown; other education and research experience are shown without years on purpose.
 
 title: Assistant Professor
 location: Seoul, South Korea
 
 education:
   - institution: University of Pennsylvania, School of Engineering and Applied Science
-    degree: Ph.D. in Electrical and Systems Engineering
+    degree: Ph.D. in Electrical and Systems Engineering, 2021
     advisor: "Dissertation: Computer-Aided Clinical Trials for Medical Devices. Advisor: Rahul Mangharam"
   - institution: University of Pennsylvania, The Wharton School
     degree: A.M. in Statistics
@@ -98,8 +98,6 @@ awards:
   - Top Reviewer, AISTATS 2023
   - Best Paper of Session, 39th Digital Avionics Systems Conference (DASC), 2020
   - Best PhD Colloquium Presentation Award, Department of Electrical and Systems Engineering, UPenn, 2017
-  - Third Prize, CIS520 Machine Learning Course Competition, UPenn, 2016
-  - First Prize (International Section), 12th Annual World Embedded Software Contest, Seoul, 2014
 
 service:
   - Program Committee, ICCPS 2025
