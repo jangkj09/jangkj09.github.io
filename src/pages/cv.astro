@@ -1,4 +1,6 @@
 ---
+import { createHash } from "node:crypto"
+import { readFileSync } from "node:fs"
 import { faFilePdf } from "@fortawesome/free-solid-svg-icons"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import TeachingList from "../components/TeachingList.astro"
@@ -8,6 +10,11 @@ import { getCv } from "../lib/cv"
 import { getAllPapers } from "../lib/papers"
 
 const config = getConfig()
+// Browsers keep /cv.pdf for 30 days; a content hash in the link makes them fetch a new PDF.
+const cvPdfVersion = createHash("md5")
+  .update(readFileSync("public/cv.pdf"))
+  .digest("hex")
+  .slice(0, 8)
 const name = fullName(config)
 const cv = getCv()
 const papers = getAllPapers()
@@ -63,7 +70,7 @@ const list =
         </p>
       </div>
       <a
-        href="/cv.pdf"
+        href={`/cv.pdf?v=${cvPdfVersion}`}
         target="_blank"
         rel="noopener noreferrer"
         class="inline-flex min-h-9 shrink-0 items-center gap-2 rounded-md border border-accent-700 px-3 text-sm font-semibold whitespace-nowrap text-accent-700 transition-[background-color,color,transform] duration-150 hover:bg-accent-700 hover:text-white active:scale-[0.96] dark:border-accent-300 dark:text-accent-300 dark:hover:bg-accent-300 dark:hover:text-gray-900"
