@@ -118,7 +118,7 @@ const list =
                       {x.org}
                     </span>
                   </div>
-                  <span class={date}>{x.period}</span>
+                  {x.period && <span class={date}>{x.period}</span>}
                 </div>
                 {x.bullets && (
                   <ul class={list}>

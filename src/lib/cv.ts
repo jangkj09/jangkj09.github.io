@@ -12,7 +12,8 @@ export interface CvProject extends CvBullets {
 export interface CvExperience extends CvBullets {
   role: string
   org: string
-  period: string
+  /** Omitted for research experience, which is shown without dates on purpose. */
+  period?: string
   projects?: CvProject[]
 }
 

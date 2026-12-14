@@ -1,7 +1,7 @@
 # Source for the /cv page. The PDF CV (cv/kuk_jang_cv.tex -> public/cv.pdf) carries more detail; keep shared facts in sync.
 # Publications and teaching are not repeated here: the page reads them from
 # papers.bib and teaching.yaml so they stay in one place.
-# Education is shown without years on purpose.
+# Education and research experience are shown without years on purpose.
 
 title: Assistant Professor
 location: Seoul, South Korea
@@ -46,7 +46,6 @@ appointments:
 research_experience:
   - role: Postdoctoral Research
     org: University of Pennsylvania
-    period: Jan 2022 – Sep 2025
     bullets:
       - Uncertainty quantification and robustness for machine learning in medicine and robotics
       - AI for ophthalmology and oculomics, leading five projects with clinicians
@@ -54,7 +53,6 @@ research_experience:
       - Contributed to seven funding proposals (departmental, NSF, NIH)
   - role: Doctoral Research
     org: "Electrical and Systems Engineering, University of Pennsylvania (Advisor: Rahul Mangharam)"
-    period: Sep 2014 – Dec 2021
     bullets:
       - Computer-aided clinical trials for implantable cardiac devices
       - Reinforcement learning for unmanned aircraft collision avoidance (Best Paper of Session, DASC 2020)
@@ -62,7 +60,6 @@ research_experience:
       - Content-coupled interactive activity surface (US Patent 10,642,360)
   - role: Research Assistant
     org: Princeton University (Prof. Naveen Verma)
-    period: Jan 2011 – Sep 2011
     bullets:
       - Active-learning algorithms for patient-specific atrial fibrillation detection
       - Improved detection specificity and demonstrated scalability of patient-specific approaches
