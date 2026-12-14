@@ -5,9 +5,9 @@ My research centers on **Trustworthy Active Ambient Intelligence**: AI systems i
 environments that perceive, reason, seek information, and act to support people safely. It has three
 directions:
 
-1. **Active and multimodal intelligence**
-2. **Trustworthy and self-aware intelligence**
-3. **Adaptive and resource-efficient intelligence**
+1. **Active multimodal intelligence**
+2. **Self-aware intelligence**
+3. **Self-adaptive and evolving intelligence**
 
 Before Hongik, I was a Postdoctoral Research Scientist at the University of Pennsylvania, working on
 uncertainty quantification, AI for ophthalmology, multimodal AI for clinical conversations, and motion
