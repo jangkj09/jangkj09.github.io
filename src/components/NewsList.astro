@@ -16,7 +16,7 @@ const { items } = Astro.props
         <span class="min-w-30 text-sm font-semibold whitespace-nowrap text-gray-600 dark:text-gray-400">
           {newsDateFormatter.format(entry.data.date)}
         </span>
-        <div class="text-gray-700 dark:text-gray-300 [&_p]:my-0">
+        <div class="text-gray-700 dark:text-gray-300 [&_a]:text-accent-700 [&_a]:underline dark:[&_a]:text-accent-300 [&_a:hover]:text-accent-600 dark:[&_a:hover]:text-accent-200 [&_p]:my-0">
           <Content />
         </div>
       </div>

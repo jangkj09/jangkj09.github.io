@@ -1,9 +1,9 @@
 I am an Assistant Professor of Computer Engineering at Hongik University in Seoul, where I lead the
-TRIA (Trustworthy Intelligence for Autonomous Systems) Research Group.
+[TRIA (Trustworthy Intelligence for Autonomous Systems) Research Group](https://tria-lab.org).
 
 My research centers on **Trustworthy Active Ambient Intelligence**: AI systems in everyday
 environments that perceive, reason, seek information, and act to support people safely. It has three
-directions:
+directions (more on the [lab's research page](https://tria-lab.org/en/research)):
 
 1. **Active multimodal intelligence**
 2. **Self-aware intelligence**
