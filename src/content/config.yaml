@@ -24,6 +24,9 @@ nav_links:
   - href: /publications
     label: publications
     new_tab: false
+  - href: /blog
+    label: blog
+    new_tab: false
   - href: /teaching
     label: teaching
     new_tab: false

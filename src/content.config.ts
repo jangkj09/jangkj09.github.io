@@ -39,6 +39,40 @@ const news = defineCollection({
   }),
 })
 
+// Blog posts: src/content/blog/YYYY-MM-DD-slug.md. The date comes from the file name
+// unless the front matter sets one; the URL is /blog/<slug> (the name without the date).
+const blogLoader = (): Loader => {
+  const inner = glob({ base: "./src/content/blog", pattern: "**/*.md" })
+
+  return {
+    name: "blog-loader",
+    load: async (ctx) => {
+      const upstream = ctx.parseData
+
+      ctx.parseData = (opts) => {
+        const match = NEWS_DATE_PREFIX.exec(opts.id)
+        const data = { ...opts.data }
+        if (match) (data as Record<string, unknown>).date ??= match[0]
+        return upstream({ ...opts, data })
+      }
+
+      return inner.load(ctx)
+    },
+  }
+}
+
+const blog = defineCollection({
+  loader: blogLoader(),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    summary: z.string(),
+    // Drafts build only with `bun dev` or SHOW_DRAFTS=1; they never reach the live site.
+    draft: z.boolean().default(false),
+    tags: z.array(z.string()).default([]),
+  }),
+})
+
 const bio = defineCollection({
   loader: glob({ base: "./src/content", pattern: "bio.md" }),
 })
@@ -63,4 +97,4 @@ const research = defineCollection({
   }),
 })
 
-export const collections = { news, bio, teaching, research }
+export const collections = { news, blog, bio, teaching, research }

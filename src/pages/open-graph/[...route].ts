@@ -1,10 +1,13 @@
+import { getPosts, postSlug } from "../../lib/blog"
 import { getConfig, fullName } from "../../lib/config"
 import { OGImageRoute } from "astro-og-canvas"
 
 const config = getConfig()
 const name = fullName(config)
 
-const pages = {
+const posts = await getPosts()
+
+const pages: Record<string, { title: string; description: string }> = {
   index: {
     title: name,
     description: config.description,
@@ -17,6 +20,16 @@ const pages = {
     title: "News",
     description: `News from ${name}.`,
   },
+  blog: {
+    title: "Blog",
+    description: `Writing by ${name}.`,
+  },
+  ...Object.fromEntries(
+    posts.map((post) => [
+      `blog/${postSlug(post)}`,
+      { title: post.data.title, description: post.data.summary },
+    ]),
+  ),
   teaching: {
     title: "Teaching",
     description: `Teaching by ${name}.`,
